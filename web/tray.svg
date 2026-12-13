@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 250">
+<defs>
+<g id="leaf" fill="#438450" stroke="#286746" stroke-width="2"><path d="M0 0Q-25-3-15-30Q13-21 0 0"/><path d="M0 0L-10-19"/></g>
+<g id="tom"><circle r="14" fill="#e75436"/><circle r="10" fill="#fc9164"/><path d="M0-10V10M-10 0H10" stroke="#e75436" stroke-width="4"/></g>
+<g id="rice"><path d="M0 0l6 2m4 6 4-4M2 12l-4 3" stroke="#ddc999" stroke-linecap="round" stroke-width="3"/></g>
+</defs>
+<circle cx="238" cy="125" r="117" fill="#c6ed79"/>
+<g transform="rotate(-8 225 125)">
+<rect x="64" y="29" width="322" height="210" rx="28" fill="#8eb754"/>
+<rect x="64" y="21" width="322" height="210" rx="28" fill="#235440"/>
+<rect x="74" y="31" width="302" height="190" rx="22" fill="#337355" stroke="#538c63" stroke-width="2"/>
+<circle cx="171" cy="129" r="86" fill="#1e5039"/>
+<circle cx="171" cy="124" r="86" fill="#fffdf3"/>
+<circle cx="171" cy="124" r="73" fill="#eeebd9"/>
+<circle cx="151" cy="101" r="41" fill="#fff7d9"/>
+<use href="#rice" x="125" y="89"/><use href="#rice" x="147" y="73"/><use href="#rice" x="150" y="96"/><use href="#rice" x="169" y="89"/><use href="#rice" x="132" y="111"/>
+<g transform="translate(210 111)"><use href="#leaf" transform="rotate(50) scale(1.6)"/><use href="#leaf" transform="rotate(120)"/><use href="#leaf" transform="rotate(-25) scale(1.5)"/><use href="#leaf" transform="rotate(178)"/><use href="#leaf" transform="translate(-12 0) rotate(-65)"/></g>
+<use href="#tom" x="190" y="80"/><use href="#tom" x="222" y="118"/>
+<g transform="rotate(-23 163 145)">
+<rect x="109" y="120" width="111" height="56" rx="25" fill="#b95d29"/>
+<rect x="109" y="115" width="111" height="56" rx="25" fill="#ffac59"/>
+<path d="M123 127l10 32m9-36 11 39m9-39 11 39m10-39 11 39m8-34 7 24" stroke="#d87836" stroke-width="6" stroke-linecap="round"/>
+</g>
+<use href="#leaf" x="166" y="153"/><use href="#leaf" transform="translate(166 153) rotate(65) scale(.8)"/>
+<circle cx="301" cy="88" r="47" fill="#fffaf0"/><circle cx="301" cy="88" r="39" fill="#f2903e"/>
+<path d="M284 63q-35 45 12 49t24-34q-22-17-30 4t17 9" fill="none" stroke="#ffe293" stroke-width="4" stroke-linecap="round"/>
+<use href="#leaf" transform="translate(299 93) scale(.65)"/>
+<circle cx="300" cy="176" r="33" fill="#ffedc8"/><circle cx="300" cy="176" r="28" fill="#ba4636"/><path d="M281 172q1-12 15-15" fill="none" stroke="#f59173" stroke-width="5" stroke-linecap="round"/>
+<path d="M355 103v91m-6-110v17q6 10 12 0V84m-6 0v15" stroke="#e7efd5" fill="none" stroke-linecap="round" stroke-width="4"/>
+</g>
+<path fill="#28533b" d="M40 43l5 14 14 5-14 5-5 14-5-14-14-5 14-5zm365 113 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+</svg>

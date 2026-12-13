@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusMeal · Обед в кампусе</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script></head>
+<body><header><div class="wrap bar">
+<button class="logo" onclick="go('home')"><svg viewBox="0 0 42 42" width="38"><rect width="42" height="42" rx="14" fill="#204d39"/><path d="M7 20h28a14 14 0 0 1-28 0" fill="#d6fa89"/><path d="M15 16q-4-4 0-8m7 8q-4-4 0-8m6 8 6-7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><span>CampusMeal</span></button>
+<nav><button id="home" onclick="go('home')">Подбор обеда</button><button id="menu" onclick="go('menu')">Меню столовой</button></nav>
+<button class="account" onclick="account()"><svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="user">Войти</span></button>
+</div></header>
+<main class="wrap" id="app">Загрузка меню…</main>
+
+<dialog id="modal"></dialog><div role="status" id="notice"></div></body></html>

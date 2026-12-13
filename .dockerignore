@@ -1,0 +1,11 @@
+.env*
+*.sqlite*
+data
+TEST_USERS.txt
+.venv
+__pycache__
+test_*.py
+docs
+DEMO.html
+
+inbox

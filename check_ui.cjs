@@ -1,0 +1,35 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert')
+const offline=process.argv.includes('--offline')
+const src=(offline?fs.readFileSync('DEMO.html','utf8').split('<script>')[1].split('</script>')[0]:fs.readFileSync('web/app.js','utf8')).split('\nstart()\n')[0]
+const nodes={}
+const ctx=vm.createContext({window:{},document:{getElementById(id){return nodes[id]??={isConnected:true,close(){},showModal(){}}}},sessionStorage:{},scrollTo(){},fetch:(p,a)=>global.fetch('http://127.0.0.1:'+(process.env.PORT||8765)+p,a),AbortSignal,confirm:s=>ctx.ok,performance,console,assert,clearTimeout,setTimeout})
+vm.runInContext(src+`
+;(async()=>{
+ await start()
+ choose(4);choose(5)
+ await generate()
+ assert(order.matched && order.total[0]<=350)
+ console.log("Matched",order.total)
+ prefs.budget=180
+ await generate()
+ assert(order.matched && order.total[0]===180)
+ await selectSet(0)
+ assert(order.total[0]===180)
+ await edit(107,-1)
+ assert(order.total[0]===180)
+ globalThis.ok=true
+ await edit(107,-1)
+ assert(order.total[0]===250)
+ assert(order.items.filter(d=>d.id===107).length===2)
+ assert(past({...order,budget:250,items:[{...dish(107),quantity:2}]}).includes('140 ₽'))
+ assert(warn({total:[0,690,35,23,88],target:[700,35,23,88],matched:true}).includes('не хватает 10 ккал'))
+ await finish()
+ assert(app.innerHTML.includes('Список для кассы'))
+ choose(4);choose(5);choose(1);choose(2)
+ prefs.budget=1;await generate()
+ assert($('problem').innerHTML.includes('84 ₽'))
+ prefs.budget=100;await generate()
+ assert($('problem').innerHTML.includes('ккал'))
+ $('sourceFilter').getAttribute=()=> 'true';catalog();assert($('count').textContent.includes('106'))
+ console.log("Interface logic OK")
+})()`,ctx).catch(e=>{console.error(e);process.exitCode=1})

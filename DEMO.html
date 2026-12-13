@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusMeal · Обед в кампусе</title>
+<link rel="icon" href="data:,"><style>*{box-sizing:border-box}
+:root{--ink:#1b352b;--green:#204d39;--lime:#dafa94;--line:#e1e7de;--gray:#627269}
+body{margin:0;background:#f6f7f2;color:var(--ink);font:16px/1.45 Arial,sans-serif}
+.wrap{width:min(1110px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,nav,button,.row,.chips,.split,.metrics,.target{display:flex;align-items:center;gap:12px}
+.bar,.split{justify-content:space-between}
+.bar{min-height:78px}
+button,input,select{font:inherit;color:inherit}
+button{border:none;cursor:pointer;background:transparent;font-size:15px;font-weight:600;justify-content:center;padding:11px 16px;border-radius:13px;transition:.16s}
+button:hover{background:#e8efd9}
+button:active{transform:translateY(1px)}
+.logo{font-size:23px;letter-spacing:-1px;padding:0;gap:9px}
+.logo:hover{background:none}
+nav{gap:4px;color:var(--gray)}
+.active,.soft{background:#eaf1e7;color:var(--green)}
+.account,.chip,input,select{border:1px solid #dce3da;background:white}
+.account span{max-width:145px;overflow:hidden;text-overflow:ellipsis}
+main.wrap{padding-top:32px;min-height:74vh}
+.hero{background:var(--lime);border-radius:29px;position:relative;padding:34px 40px;overflow:hidden;margin-bottom:24px}
+.hero img{height:111%;position:absolute;right:2%;top:-4%}
+.hero div{width:62%;position:relative}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,3.8vw,52px);line-height:1.07;letter-spacing:-.05em;margin:10px 0 13px}
+h2{font-size:24px;letter-spacing:-.7px;line-height:1.18}
+h3{font-size:18px;line-height:1.25}
+small,.muted,footer{font-size:14px;color:var(--gray)}
+.over{text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1.42fr 1fr;gap:22px;align-items:start}
+.panel,dialog{background:white;border-radius:24px;border:1px solid var(--line);padding:28px}
+.stack{display:grid;gap:18px;min-width:0}
+label{display:grid;gap:7px;font-size:14px;font-weight:600}
+input,select{min-width:0;width:100%;border-radius:12px;padding:12px;font-size:16px}
+input:focus,select:focus{outline:2px solid #71a546}
+.money{display:flex;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-top:-10px}
+.money input{font-size:36px;font-weight:700;width:137px;padding:0;border:none;letter-spacing:-1px}
+.money b{font-size:26px;margin-right:auto}
+.chips{flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;font-weight:500;border-radius:30px;padding:9px 14px;gap:6px}
+.selected,.primary{background:var(--green);color:white;border-color:var(--green)}
+.selected:hover,.primary:hover{background:#327251}
+.primary{padding:16px 21px;font-size:16px}
+.target{border-bottom:1px solid var(--line);padding:1px 0 20px;gap:20px}
+.ring{display:grid;place-content:center;text-align:center;border-radius:50%;width:123px;aspect-ratio:1;flex:none;background:radial-gradient(closest-side,white 84%,transparent 86%),conic-gradient(#307652 20%,#ffa573 20% 50%,#b4d96e 50%)}
+.ring b{font-size:27px;line-height:1}
+.legend{display:grid;gap:8px;flex:1}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.link{padding:4px;color:#326344;text-decoration:underline;text-underline-offset:4px}
+.metrics{flex-wrap:wrap;justify-content:space-between;background:#eff5e9;padding:16px;border-radius:16px}
+.metrics b{display:block;font-size:20px}
+.line{padding:17px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.cards .panel{padding:22px;align-content:space-between;gap:11px}
+.pill{display:inline-block;background:#ffeedb;padding:5px 10px;border-radius:10px;font-size:13px;color:#7a4220}
+.warn{padding:15px;border-radius:14px;background:#fff0dd;color:#85421a}
+dialog{width:min(530px,94%);max-height:90dvh;color:inherit}
+dialog::backdrop{background:#112e2366;backdrop-filter:blur(4px)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#notice:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:14px;padding:14px 20px;width:max-content;max-width:90%}
+footer.wrap{padding:32px 0 26px;font-size:13px}
+.ticket{max-width:670px;margin:auto}
+.ticket .line{font-size:21px}
+[hidden]{display:none!important}
+@media(max-width:940px){.hero img{right:-4%;height:100%;top:0}.hero div{width:57%}.grid{grid-template-columns:1fr 1fr}.panel{padding:20px}.money{flex-wrap:wrap;gap:7px}.cards{grid-template-columns:1fr 1fr}.ring{width:99px}.bar{gap:4px}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.bar{flex-wrap:wrap;padding:12px 0}nav{width:100%;order:3}nav button{flex:1;padding:10px 5px}.hero{padding:22px}.hero img{width:43%;right:0}.hero p{font-size:14px}.logo{font-size:20px}.account span{max-width:90px}main.wrap{padding-top:18px}.row{flex-wrap:wrap}.money input{width:101px;font-size:30px}.split{gap:8px}.target{gap:25px}.ring{width:122px}}
+@media(max-width:550px){.cards{grid-template-columns:1fr}.hero img{width:42%;right:-2%;top:-16%}.hero div{width:100%}.hero h1{width:60%;font-size:31px}.hero p{max-width:96%}.chip{padding:8px 11px}.money .chips{width:100%}dialog{padding:18px}.line h3{font-size:16px}.line button{padding:9px}.ticket .line{font-size:18px}.metrics{gap:6px;padding:10px}.metrics b{font-size:17px}small{font-size:13px}}
+@media print{header,button,footer,#notice{display:none!important}.ticket{border:none}}
+.warn{border:1px solid #efb07c;border-left:5px solid #d97432}
+.warn h3{margin-bottom:5px}
+#problem:empty,#stale:empty{display:none}
+summary{cursor:pointer;color:#285d40;font-weight:600;padding:6px 0}
+.actions{display:grid;gap:3px}
+button:disabled{opacity:.5;cursor:default}
+#picks .soft{width:100%;margin-top:10px}
+#composition{gap:12px}
+#composition .chips+.chips{border-top:1px solid var(--line);padding-top:12px}
+.line{overflow-wrap:anywhere}
+.panel{min-width:0}
+@media(max-width:550px){.hero img{top:-13%}.actions button{font-size:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.line .split{flex-wrap:wrap}.chip{font-size:13px}.panel{padding:16px}.target{gap:13px}}
+
+.logo span{font-size:clamp(15px,1.8vw,20px);letter-spacing:-.4px}
+@media(max-width:550px){.logo{gap:4px;flex:1;text-align:left}.logo svg{width:26px;flex-shrink:0}.account{padding:9px}.logo span{font-size:14px}.bar{row-gap:12px}}
+</style>
+</head>
+<body><header><div class="wrap bar">
+<button class="logo" onclick="go('home')"><svg viewBox="0 0 42 42" width="38"><rect width="42" height="42" rx="14" fill="#204d39"/><path d="M7 20h28a14 14 0 0 1-28 0" fill="#d6fa89"/><path d="M15 16q-4-4 0-8m7 8q-4-4 0-8m6 8 6-7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><span>CampusMeal</span></button>
+<nav><button id="home" onclick="go('home')">Подбор обеда</button><button id="menu" onclick="go('menu')">Меню столовой</button></nav>
+<button class="account" onclick="account()"><svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="user">Войти</span></button>
+</div></header>
+<main class="wrap" id="app">Загрузка меню…</main>
+
+<dialog id="modal"></dialog><div role="status" id="notice"></div><script>'use strict'
+const $ = id => document.getElementById(id)
+const app = $('app'), modal = $('modal')
+const defaults = () => ({budget:350,tags:[],mode:'manual',daily:2000,groups:['Суп','Горячее','Гарнир','Напиток']})
+let data, prefs=defaults(), norm, plans, order, index=0, category='', query='', timer
+const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const dish = id => data.menu.find(d=>d.id===id)
+const units = d => d.portion+((d.category==='Напиток'||[301,306].includes(d.id))?' мл':' г')
+const macros = d => d.kcal===null?'КБЖУ — нет данных':d.kcal+' ккал · Б '+d.protein+' · Ж '+d.fat+' · У '+d.carbs
+const signed = n => (n>0?'+':'')+n
+
+const snapshot={"lunchPercent": 35, "tags": ["Молоко", "Орехи", "Глютен", "Рыба", "Яйца", "Соя", "Мясо", "Кунжут", "Сельдерей", "Морепродукты", "Арахис"], "groups": ["Суп", "Горячее", "Гарнир", "Напиток", "Салат", "Хлеб", "Буфет"], "deals": [{"name": "Комплексный обед", "ids": [107, 113, 118, 120, 54, 121], "price": 180}, {"name": "Вегетарианский комплекс", "ids": [108, 114, 120, 54, 121], "price": 180}, {"name": "Среда · плов с курицей", "ids": [149, 156, 424, 415, 121], "price": 180}, {"name": "Среда · морковная котлета", "ids": [150, 423, 160, 424, 415, 121], "price": 180}, {"name": "Четверг · макароны по-флотски", "ids": [429, 437, 51, 53, 121], "price": 180}, {"name": "Четверг · кабачки с овощами", "ids": [169, 436, 119, 51, 53, 121], "price": 180}, {"name": "Пятница · тефтели", "ids": [187, 450, 455, 424, 444, 121], "price": 180}, {"name": "Пятница · брокколи", "ids": [445, 454, 455, 424, 444, 121], "price": 180}, {"name": "Суббота · куриная котлета", "ids": [149, 17, 117, 51, 427, 121], "price": 180}], "version": "standalone", "menu": [{"id": 1, "category": "Суп", "name": "Борщ с говядиной", "price": 95, "portion": 250, "kcal": 130, "protein": 5, "fat": 6, "carbs": 14, "ingredients": "свёкла, капуста, говядина, картофель", "tags": ["Мясо"], "available": 1, "source": "Оценка"}, {"id": 2, "category": "Суп", "name": "Суп лапша куриная", "price": 70, "portion": 250, "kcal": 135, "protein": 8, "fat": 6, "carbs": 12, "ingredients": "куриные окорочка, лапша яичная, лук репчатый, морковь, масло растительное, бульон куриный, зелень, соль, черный перец, лавровый лист", "tags": ["Мясо", "Яйца", "Глютен"], "available": 1, "source": "Основное меню"}, {"id": 3, "category": "Суп", "name": "Суп из чечевицы овощной", "price": 70, "portion": 250, "kcal": 126, "protein": 7, "fat": 4, "carbs": 16, "ingredients": "чечевица, лук репчатый, морковь, масло растительное, бульон овощной, соль, черный перец", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 4, "category": "Суп", "name": "Тыквенный крем-суп", "price": 110, "portion": 250, "kcal": 169, "protein": 4, "fat": 9, "carbs": 18, "ingredients": "тыква, сливки, картофель", "tags": ["Молоко"], "available": 1, "source": "Оценка"}, {"id": 5, "category": "Суп", "name": "Щи из капусты", "price": 70, "portion": 250, "kcal": 96, "protein": 3, "fat": 4, "carbs": 12, "ingredients": "капуста, картофель, морковь, масло", "tags": [], "available": 1, "source": "Оценка"}, {"id": 6, "category": "Суп", "name": "Рассольник", "price": 90, "portion": 250, "kcal": 137, "protein": 6, "fat": 5, "carbs": 17, "ingredients": "говядина, огурец, перловка", "tags": ["Мясо", "Глютен"], "available": 1, "source": "Оценка"}, {"id": 7, "category": "Суп", "name": "Грибной суп", "price": 95, "portion": 250, "kcal": 121, "protein": 5, "fat": 5, "carbs": 14, "ingredients": "шампиньоны, картофель, лук", "tags": [], "available": 1, "source": "Оценка"}, {"id": 8, "category": "Суп", "name": "Уха из судака", "price": 120, "portion": 250, "kcal": 124, "protein": 12, "fat": 4, "carbs": 10, "ingredients": "судак, картофель, укроп", "tags": ["Рыба"], "available": 1, "source": "Оценка"}, {"id": 9, "category": "Суп", "name": "Гороховый суп", "price": 75, "portion": 250, "kcal": 156, "protein": 7, "fat": 4, "carbs": 23, "ingredients": "горох, морковь, лук, картофель", "tags": [], "available": 1, "source": "Оценка"}, {"id": 10, "category": "Суп", "name": "Суп из брокколи", "price": 100, "portion": 250, "kcal": 127, "protein": 5, "fat": 7, "carbs": 11, "ingredients": "брокколи, сливки, картофель", "tags": ["Молоко"], "available": 1, "source": "Оценка"}, {"id": 11, "category": "Суп", "name": "Харчо", "price": 115, "portion": 250, "kcal": 187, "protein": 9, "fat": 7, "carbs": 22, "ingredients": "говядина, рис, томат, грецкий орех", "tags": ["Мясо", "Орехи"], "available": 1, "source": "Оценка"}, {"id": 12, "category": "Суп", "name": "Минестроне", "price": 85, "portion": 250, "kcal": 119, "protein": 5, "fat": 3, "carbs": 18, "ingredients": "фасоль, томат, кабачок, морковь", "tags": [], "available": 1, "source": "Оценка"}, {"id": 13, "category": "Горячее", "name": "Курица на гриле", "price": 155, "portion": 150, "kcal": 186, "protein": 32, "fat": 6, "carbs": 1, "ingredients": "куриная грудка, масло, специи", "tags": ["Мясо"], "available": 1, "source": "Оценка"}, {"id": 14, "category": "Горячее", "name": "Тефтели в соусе", "price": 140, "portion": 150, "kcal": 254, "protein": 20, "fat": 14, "carbs": 12, "ingredients": "говядина, рис, яйцо, томаты", "tags": ["Мясо", "Яйца"], "available": 1, "source": "Оценка"}, {"id": 15, "category": "Горячее", "name": "Гуляш из говядины", "price": 180, "portion": 150, "kcal": 263, "protein": 24, "fat": 15, "carbs": 8, "ingredients": "говядина, лук, пшеничная мука", "tags": ["Мясо", "Глютен"], "available": 1, "source": "Оценка"}, {"id": 16, "category": "Горячее", "name": "Индейка с травами", "price": 175, "portion": 150, "kcal": 191, "protein": 31, "fat": 7, "carbs": 1, "ingredients": "индейка, розмарин, масло", "tags": ["Мясо"], "available": 1, "source": "Оценка"}, {"id": 17, "category": "Горячее", "name": "Котлета куриная", "price": 120, "portion": 100, "kcal": 258, "protein": 17, "fat": 16, "carbs": 12, "ingredients": "курица, хлеб белый, молоко 3.2%, сухари панировочные, масло растительное, соль, филе куриное, черный перец", "tags": ["Мясо", "Молоко", "Глютен"], "available": 1, "source": "Основное меню"}, {"id": 18, "category": "Горячее", "name": "Горбуша на пару", "price": 185, "portion": 150, "kcal": 206, "protein": 29, "fat": 10, "carbs": 0, "ingredients": "горбуша, лимон", "tags": ["Рыба"], "available": 1, "source": "Оценка"}, {"id": 19, "category": "Горячее", "name": "Минтай в кляре", "price": 135, "portion": 150, "kcal": 221, "protein": 21, "fat": 9, "carbs": 14, "ingredients": "минтай, пшеничная мука, яйцо", "tags": ["Рыба", "Глютен", "Яйца"], "available": 1, "source": "Оценка"}, {"id": 20, "category": "Горячее", "name": "Фасоль в томате", "price": 95, "portion": 150, "kcal": 200, "protein": 12, "fat": 4, "carbs": 29, "ingredients": "фасоль, томат, масло", "tags": [], "available": 1, "source": "Оценка"}, {"id": 21, "category": "Горячее", "name": "Нут с овощами", "price": 110, "portion": 150, "kcal": 231, "protein": 11, "fat": 7, "carbs": 31, "ingredients": "нут, перец, морковь, масло", "tags": [], "available": 1, "source": "Оценка"}, {"id": 22, "category": "Горячее", "name": "Тофу с грибами", "price": 145, "portion": 150, "kcal": 203, "protein": 18, "fat": 11, "carbs": 8, "ingredients": "тофу, грибы, лук", "tags": ["Соя"], "available": 1, "source": "Оценка"}, {"id": 23, "category": "Горячее", "name": "Омлет с сыром", "price": 105, "portion": 150, "kcal": 224, "protein": 16, "fat": 16, "carbs": 4, "ingredients": "яйцо, сыр, молоко", "tags": ["Яйца", "Молоко"], "available": 1, "source": "Оценка"}, {"id": 24, "category": "Горячее", "name": "Курица сациви", "price": 170, "portion": 150, "kcal": 278, "protein": 24, "fat": 18, "carbs": 5, "ingredients": "курица, грецкий орех, чеснок", "tags": ["Мясо", "Орехи"], "available": 1, "source": "Оценка"}, {"id": 25, "category": "Горячее", "name": "Печень в сметане", "price": 125, "portion": 150, "kcal": 228, "protein": 22, "fat": 12, "carbs": 8, "ingredients": "куриная печень, сметана, лук", "tags": ["Мясо", "Молоко"], "available": 1, "source": "Оценка"}, {"id": 26, "category": "Горячее", "name": "Котлеты из чечевицы", "price": 100, "portion": 150, "kcal": 214, "protein": 14, "fat": 6, "carbs": 26, "ingredients": "чечевица, морковь, рисовая мука", "tags": [], "available": 1, "source": "Оценка"}, {"id": 27, "category": "Горячее", "name": "Запечённая треска", "price": 195, "portion": 150, "kcal": 173, "protein": 30, "fat": 5, "carbs": 2, "ingredients": "треска, лимон, укроп", "tags": ["Рыба"], "available": 1, "source": "Оценка"}, {"id": 28, "category": "Горячее", "name": "Свинина с луком", "price": 160, "portion": 150, "kcal": 297, "protein": 24, "fat": 21, "carbs": 3, "ingredients": "свинина, лук, масло", "tags": ["Мясо"], "available": 1, "source": "Оценка"}, {"id": 29, "category": "Гарнир", "name": "Гречка отварная", "price": 60, "portion": 150, "kcal": 174, "protein": 6, "fat": 4, "carbs": 28, "ingredients": "гречка, масло растительное, соль", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 30, "category": "Гарнир", "name": "Рис басмати", "price": 55, "portion": 150, "kcal": 190, "protein": 4, "fat": 2, "carbs": 39, "ingredients": "рис, масло подсолнечное", "tags": [], "available": 1, "source": "Оценка"}, {"id": 31, "category": "Гарнир", "name": "Картофельное пюре", "price": 70, "portion": 150, "kcal": 121, "protein": 3, "fat": 5, "carbs": 16, "ingredients": "картофель, масло сливочное, соль, молоко", "tags": ["Молоко"], "available": 1, "source": "Основное меню"}, {"id": 32, "category": "Гарнир", "name": "Булгур", "price": 60, "portion": 150, "kcal": 171, "protein": 5, "fat": 3, "carbs": 31, "ingredients": "булгур, масло", "tags": ["Глютен"], "available": 1, "source": "Оценка"}, {"id": 33, "category": "Гарнир", "name": "Пенне", "price": 55, "portion": 150, "kcal": 198, "protein": 7, "fat": 2, "carbs": 38, "ingredients": "паста пшеничная, масло", "tags": ["Глютен"], "available": 1, "source": "Оценка"}, {"id": 34, "category": "Гарнир", "name": "Картофель запеченный", "price": 60, "portion": 150, "kcal": 101, "protein": 3, "fat": 2, "carbs": 18, "ingredients": "картофель, паприка, соль, черный перец, масло растительное", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 35, "category": "Гарнир", "name": "Брокколи на пару", "price": 85, "portion": 150, "kcal": 65, "protein": 5, "fat": 1, "carbs": 9, "ingredients": "брокколи", "tags": [], "available": 1, "source": "Оценка"}, {"id": 36, "category": "Гарнир", "name": "Капуста тушёная", "price": 45, "portion": 150, "kcal": 96, "protein": 3, "fat": 4, "carbs": 12, "ingredients": "капуста, морковь, масло", "tags": [], "available": 1, "source": "Оценка"}, {"id": 37, "category": "Гарнир", "name": "Перловка", "price": 40, "portion": 150, "kcal": 174, "protein": 5, "fat": 2, "carbs": 34, "ingredients": "перловка, масло", "tags": ["Глютен"], "available": 1, "source": "Оценка"}, {"id": 38, "category": "Гарнир", "name": "Овощное рагу", "price": 75, "portion": 150, "kcal": 125, "protein": 4, "fat": 5, "carbs": 16, "ingredients": "кабачок, перец, томат, масло", "tags": [], "available": 1, "source": "Оценка"}, {"id": 39, "category": "Гарнир", "name": "Кускус", "price": 65, "portion": 150, "kcal": 182, "protein": 6, "fat": 2, "carbs": 35, "ingredients": "кускус, масло", "tags": ["Глютен"], "available": 1, "source": "Оценка"}, {"id": 40, "category": "Гарнир", "name": "Рис с яйцом", "price": 80, "portion": 150, "kcal": 235, "protein": 9, "fat": 7, "carbs": 34, "ingredients": "рис, яйцо, соевый соус с пшеницей", "tags": ["Яйца", "Глютен", "Соя"], "available": 1, "source": "Оценка"}, {"id": 41, "category": "Напиток", "name": "Чай чёрный", "price": 20, "portion": 200, "kcal": 0, "protein": 0, "fat": 0, "carbs": 0, "ingredients": "вода, чай", "tags": [], "available": 1, "source": "Оценка"}, {"id": 42, "category": "Напиток", "name": "Чай зелёный", "price": 25, "portion": 200, "kcal": 0, "protein": 0, "fat": 0, "carbs": 0, "ingredients": "вода, зелёный чай", "tags": [], "available": 1, "source": "Оценка"}, {"id": 43, "category": "Напиток", "name": "Морс клюквенный", "price": 45, "portion": 200, "kcal": 72, "protein": 0, "fat": 0, "carbs": 18, "ingredients": "клюква, вода, сахар", "tags": [], "available": 1, "source": "Оценка"}, {"id": 44, "category": "Напиток", "name": "Компот из яблок", "price": 35, "portion": 200, "kcal": 60, "protein": 0, "fat": 0, "carbs": 15, "ingredients": "яблоки, сахар, вода", "tags": [], "available": 1, "source": "Оценка"}, {"id": 45, "category": "Напиток", "name": "Какао", "price": 60, "portion": 200, "kcal": 157, "protein": 6, "fat": 5, "carbs": 22, "ingredients": "молоко, какао, сахар", "tags": ["Молоко"], "available": 1, "source": "Оценка"}, {"id": 46, "category": "Напиток", "name": "Кефир", "price": 55, "portion": 200, "kcal": 101, "protein": 6, "fat": 5, "carbs": 8, "ingredients": "кефир", "tags": ["Молоко"], "available": 1, "source": "Оценка"}, {"id": 47, "category": "Напиток", "name": "Сок апельсиновый", "price": 65, "portion": 200, "kcal": 88, "protein": 1, "fat": 0, "carbs": 21, "ingredients": "апельсин", "tags": [], "available": 1, "source": "Оценка"}, {"id": 48, "category": "Напиток", "name": "Вода", "price": 15, "portion": 200, "kcal": 0, "protein": 0, "fat": 0, "carbs": 0, "ingredients": "вода", "tags": [], "available": 1, "source": "Оценка"}, {"id": 49, "category": "Напиток", "name": "Кофе с молоком", "price": 70, "portion": 200, "kcal": 59, "protein": 3, "fat": 3, "carbs": 5, "ingredients": "кофе, молоко", "tags": ["Молоко"], "available": 1, "source": "Оценка"}, {"id": 50, "category": "Напиток", "name": "Кисель ягодный", "price": 40, "portion": 200, "kcal": 100, "protein": 0, "fat": 0, "carbs": 25, "ingredients": "ягоды, сахар, крахмал", "tags": [], "available": 1, "source": "Оценка"}, {"id": 51, "category": "Напиток", "name": "Напиток из шиповника", "price": 30, "portion": 200, "kcal": 48, "protein": 0, "fat": 0, "carbs": 12, "ingredients": "плоды шиповника", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 52, "category": "Напиток", "name": "Латте на соевом молоке", "price": 90, "portion": 200, "kcal": 108, "protein": 6, "fat": 4, "carbs": 12, "ingredients": "кофе, соевое молоко", "tags": ["Соя"], "available": 1, "source": "Оценка"}, {"id": 53, "category": "Салат", "name": "Салат винегрет", "price": 60, "portion": 120, "kcal": 53, "protein": 1, "fat": 2, "carbs": 8, "ingredients": "свекла, картофель, огурцы соленые, горошек конс., морковь, лук репчатый, масло растительное, соль", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 54, "category": "Салат", "name": "Салат из капусты с морковью", "price": 60, "portion": 120, "kcal": 74, "protein": 2, "fat": 5, "carbs": 5, "ingredients": "капуста б/к, морковь, зелень, соль, масло растительное", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 55, "category": "Салат", "name": "Салат греческий", "price": 80, "portion": 120, "kcal": 87, "protein": 4, "fat": 6, "carbs": 4, "ingredients": "помидоры, огурцы, перец болгарский, сыр Фета, салат Айсберг, лук красный, специи, соль", "tags": ["Молоко"], "available": 1, "source": "Основное меню"}, {"id": 56, "category": "Салат", "name": "Свёкла с орехами", "price": 75, "portion": 120, "kcal": 154, "protein": 4, "fat": 10, "carbs": 12, "ingredients": "свёкла, грецкий орех", "tags": ["Орехи"], "available": 1, "source": "Оценка"}, {"id": 57, "category": "Салат", "name": "Огурцы с зеленью", "price": 55, "portion": 120, "kcal": 60, "protein": 2, "fat": 4, "carbs": 4, "ingredients": "огурец, укроп, масло", "tags": [], "available": 1, "source": "Оценка"}, {"id": 58, "category": "Салат", "name": "Салат с тунцом", "price": 110, "portion": 120, "kcal": 139, "protein": 15, "fat": 7, "carbs": 4, "ingredients": "тунец, яйцо, огурец", "tags": ["Рыба", "Яйца"], "available": 1, "source": "Оценка"}, {"id": 59, "category": "Салат", "name": "Морковь с яблоком", "price": 50, "portion": 120, "kcal": 74, "protein": 1, "fat": 2, "carbs": 13, "ingredients": "морковь, яблоко, масло", "tags": [], "available": 1, "source": "Оценка"}, {"id": 60, "category": "Салат", "name": "Салат с нутом", "price": 80, "portion": 120, "kcal": 158, "protein": 7, "fat": 6, "carbs": 19, "ingredients": "нут, огурец, томат, масло", "tags": [], "available": 1, "source": "Оценка"}, {"id": 61, "category": "Салат", "name": "Салат оливье с ветчиной", "price": 80, "portion": 120, "kcal": 211, "protein": 7, "fat": 15, "carbs": 12, "ingredients": "ветчина, картофель, огурец, огурец соленый, яйцо, соль, майонез, горошек зеленый", "tags": ["Мясо", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 62, "category": "Салат", "name": "Помидоры с луком", "price": 65, "portion": 120, "kcal": 68, "protein": 2, "fat": 4, "carbs": 6, "ingredients": "томат, лук, масло", "tags": [], "available": 1, "source": "Оценка"}, {"id": 63, "category": "Салат", "name": "Салат с тофу", "price": 90, "portion": 120, "kcal": 106, "protein": 8, "fat": 6, "carbs": 5, "ingredients": "тофу, огурец, зелень", "tags": ["Соя"], "available": 1, "source": "Оценка"}, {"id": 64, "category": "Салат", "name": "Редис со сметаной", "price": 60, "portion": 120, "kcal": 81, "protein": 3, "fat": 5, "carbs": 6, "ingredients": "редис, сметана, лук", "tags": ["Молоко"], "available": 1, "source": "Оценка"}, {"id": 101, "category": "Салат", "name": "Салат цезарь", "price": 80, "portion": 120, "kcal": 178, "protein": 13, "fat": 11, "carbs": 7, "ingredients": "куриное филе, салат Айсберг, помидоры, сыр, яйцо, майонез, лимоны, чеснок, гренки, специи, соль", "tags": ["Мясо", "Молоко", "Яйца", "Глютен"], "available": 1, "source": "Основное меню"}, {"id": 103, "category": "Салат", "name": "Салат огуречный с красным луком", "price": 80, "portion": 120, "kcal": 131, "protein": 1, "fat": 12, "carbs": 5, "ingredients": "огурец, ялтинский лук, соль, масло растительное", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 106, "category": "Салат", "name": "Свекла с сыром и черносливом", "price": 60, "portion": 120, "kcal": 184, "protein": 6, "fat": 10, "carbs": 18, "ingredients": "свекла, сыр, масло растительное, чернослив, соль", "tags": ["Молоко"], "available": 1, "source": "Основное меню"}, {"id": 107, "category": "Суп", "name": "Борщ с курицей", "price": 70, "portion": 250, "kcal": 60, "protein": 4, "fat": 2, "carbs": 6, "ingredients": "свекла, картофель, филе куриное, морковь, соль, растительное масло, томатная паста, зелень, черный перец, лавровый лист, лук репчатый, капуста б/к", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 108, "category": "Суп", "name": "Суп овощной", "price": 70, "portion": 250, "kcal": 43, "protein": 1, "fat": 1, "carbs": 8, "ingredients": "морковь, картофель, лук репчатый, капуста б/к, горошек зеленый, лавровый лист, черный перец", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 109, "category": "Горячее", "name": "Рыба жареная зелень", "price": 170, "portion": 100, "kcal": 207, "protein": 18, "fat": 12, "carbs": 7, "ingredients": "филе сайды, мука пшеничная, масло растительное, соль", "tags": ["Рыба", "Глютен"], "available": 1, "source": "Основное меню"}, {"id": 110, "category": "Горячее", "name": "Филе куриное с ветчиной и сыром", "price": 150, "portion": 100, "kcal": 304, "protein": 23, "fat": 22, "carbs": 4, "ingredients": "филе куриное, лук репчатый, масло растительное, зелень, соль, ветчина, сыр, майонез, черный перец", "tags": ["Мясо", "Молоко", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 111, "category": "Горячее", "name": "Свинина по китайски", "price": 150, "portion": 125, "kcal": 303, "protein": 19, "fat": 22, "carbs": 7, "ingredients": "свинина, масло растительное, шампиньоны, салат китайский, зеленый лук, чеснок, горошек зеленый, петрушка, крахмал картофельный, черный перец, розмарин, карри", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 112, "category": "Горячее", "name": "Карбонат запеченный с овощами", "price": 120, "portion": 100, "kcal": 135, "protein": 13, "fat": 8, "carbs": 3, "ingredients": "свинина, масло растительное, лук репчатый, майонез, соль, баклажан, перец сладкий, кабачки", "tags": ["Мясо", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 113, "category": "Горячее", "name": "Биточек мясной", "price": 120, "portion": 100, "kcal": 280, "protein": 15, "fat": 18, "carbs": 14, "ingredients": "говядина, свинина, лук репчатый, соль, черный перец, масло растительное, молоко, сухари панировочные", "tags": ["Мясо", "Молоко", "Глютен"], "available": 1, "source": "Основное меню"}, {"id": 114, "category": "Горячее", "name": "Лапша соба с овощами", "price": 150, "portion": 200, "kcal": 363, "protein": 11, "fat": 11, "carbs": 55, "ingredients": "лапша соба, морковь, лук репчатый, перец сладкий, черный перец, масло растительное, лавровый лист, фасоль стручковая, соевый соус, чеснок, крахмал картофельный, кунжут", "tags": ["Соя", "Кунжут", "Глютен"], "available": 1, "source": "Основное меню"}, {"id": 115, "category": "Горячее", "name": "Филе куриное отварное", "price": 80, "portion": 100, "kcal": 247, "protein": 30, "fat": 14, "carbs": 0, "ingredients": "филе куриное, масло растительное, соль", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 117, "category": "Гарнир", "name": "Булгур с овощами", "price": 60, "portion": 150, "kcal": 145, "protein": 5, "fat": 3, "carbs": 24, "ingredients": "крупа булгур, смесь овощная, зелень, масло растительное, соль", "tags": ["Глютен"], "available": 1, "source": "Основное меню"}, {"id": 118, "category": "Гарнир", "name": "Макароны отварные", "price": 60, "portion": 150, "kcal": 158, "protein": 5, "fat": 1, "carbs": 32, "ingredients": "макароны, соль, масло растительное", "tags": ["Глютен"], "available": 1, "source": "Основное меню"}, {"id": 119, "category": "Гарнир", "name": "Овощи гриль", "price": 150, "portion": 150, "kcal": 98, "protein": 3, "fat": 6, "carbs": 8, "ingredients": "баклажан, кабачки, перец болгарский, помидоры, соль, масло растительное, лук репчатый", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 120, "category": "Напиток", "name": "Напиток из ягод", "price": 30, "portion": 200, "kcal": 43, "protein": 0, "fat": 0, "carbs": 11, "ingredients": "ягодная смесь, лимонная кислота, вода", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 121, "category": "Хлеб", "name": "Хлеб", "price": 4, "portion": 20, "kcal": 115, "protein": 3, "fat": 1, "carbs": 24, "ingredients": "Пшеничный хлеб (состав оценочный)", "tags": ["Глютен"], "available": 1, "source": "Основное меню"}, {"id": 129, "category": "Суп", "name": "Суп овощной с цветной капустой", "price": 70, "portion": 250, "kcal": 36, "protein": 2, "fat": 1, "carbs": 5, "ingredients": "капуста б/к, картофель, лук репчатый, горошек зеленый, масло растительное, вода, бульон овощной, лавровый лист, капуста цветная, черный перец", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 130, "category": "Горячее", "name": "Рыба под маринадом", "price": 170, "portion": 120, "kcal": 130, "protein": 16, "fat": 5, "carbs": 5, "ingredients": "филе сайды, морковь, сельдерей, лук репчатый, томатная паста, масло растительное, уксус, сахар", "tags": ["Рыба", "Сельдерей"], "available": 1, "source": "Основное меню"}, {"id": 131, "category": "Горячее", "name": "Филе куриное по милански", "price": 150, "portion": 100, "kcal": 181, "protein": 19, "fat": 10, "carbs": 4, "ingredients": "филе куриное, яйцо, сыр, сахар, масло растительное, лимон, соль, черный перец", "tags": ["Мясо", "Молоко", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 133, "category": "Горячее", "name": "Жаркое по домашнему с курицей", "price": 150, "portion": 250, "kcal": 248, "protein": 17, "fat": 11, "carbs": 20, "ingredients": "куриное филе, картофель, лук репчатый, томатная паста, соль, черный перец, морковь", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 135, "category": "Горячее", "name": "Фрикасе из индейки", "price": 150, "portion": 150, "kcal": 110, "protein": 13, "fat": 5, "carbs": 3, "ingredients": "филе индейки, соль, масло растительное, фасоль стручковая, сливки 33%", "tags": ["Мясо", "Молоко"], "available": 1, "source": "Основное меню"}, {"id": 136, "category": "Горячее", "name": "Паста с морепродуктами", "price": 200, "portion": 200, "kcal": 120, "protein": 6, "fat": 4, "carbs": 15, "ingredients": "макароны, чеснок, сливки 22%, сыр, соль, коктейль морской, кальмар тушка, масло растительное, перец черный, томаты черри, лук репчатый", "tags": ["Молоко", "Глютен", "Морепродукты"], "available": 1, "source": "Основное меню"}, {"id": 139, "category": "Гарнир", "name": "Рис с овощами", "price": 60, "portion": 150, "kcal": 83, "protein": 2, "fat": 2, "carbs": 14, "ingredients": "рис, овощная смесь, масло растительное соль", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 140, "category": "Гарнир", "name": "Картофель отварной", "price": 70, "portion": 150, "kcal": 86, "protein": 2, "fat": 2, "carbs": 15, "ingredients": "картофель, масло растительное, зелень", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 149, "category": "Суп", "name": "Суп картофельный с курицей", "price": 70, "portion": 250, "kcal": 58, "protein": 4, "fat": 2, "carbs": 6, "ingredients": "курица, картофель, морковь, лук репчатый, масло растительное, соль, специи", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 150, "category": "Суп", "name": "Суп паприкаш овощной", "price": 70, "portion": 250, "kcal": 47, "protein": 2, "fat": 2, "carbs": 5, "ingredients": "картофель, помидоры, лук-порей, морковь, перец, сельдерей, масло растительное, специи, соль", "tags": ["Сельдерей"], "available": 1, "source": "Основное меню"}, {"id": 151, "category": "Горячее", "name": "Рыба на пару с лимоном", "price": 170, "portion": 120, "kcal": 102, "protein": 21, "fat": 2, "carbs": 0, "ingredients": "сайда, зелень, лимоны, соль, специи", "tags": ["Рыба"], "available": 1, "source": "Основное меню"}, {"id": 152, "category": "Горячее", "name": "Котлета по киевски из куриного филе", "price": 150, "portion": 100, "kcal": 266, "protein": 18, "fat": 17, "carbs": 10, "ingredients": "филе куриное, яйцо, масло сливочное, хлеб, соль, специи, масло растительное", "tags": ["Мясо", "Молоко", "Яйца", "Глютен"], "available": 1, "source": "Основное меню"}, {"id": 156, "category": "Горячее", "name": "Плов с курицей", "price": 150, "portion": 250, "kcal": 141, "protein": 8, "fat": 5, "carbs": 16, "ingredients": "курица, масло растительное, лук репчатый, морковь, томатная паста, рис, соль, специи", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 160, "category": "Гарнир", "name": "Овощное трио на пару", "price": 100, "portion": 150, "kcal": 41, "protein": 2, "fat": 1, "carbs": 6, "ingredients": "капуста цветная, фасоль стручковая, соль, соевый соус, масло растительное, чеснок, капуста брокколи", "tags": ["Соя", "Глютен"], "available": 1, "source": "Основное меню"}, {"id": 169, "category": "Суп", "name": "Борщ сибирский с фасолью", "price": 70, "portion": 250, "kcal": 163, "protein": 7, "fat": 5, "carbs": 22, "ingredients": "свекла, капуста б/к, картофель, лук репчатый, чеснок, морковь, томатная паста, бульон овощной, фасоль", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 187, "category": "Суп", "name": "Уха рыбная", "price": 70, "portion": 250, "kcal": 154, "protein": 12, "fat": 6, "carbs": 13, "ingredients": "сайда, картофель, морковь, лук репчатый, соль, томатная паста, масло растительное, зелень, специи", "tags": ["Рыба"], "available": 1, "source": "Основное меню"}, {"id": 198, "category": "Гарнир", "name": "Рис с куркумой", "price": 150, "portion": 150, "kcal": 184, "protein": 4, "fat": 5, "carbs": 31, "ingredients": "рис, соль, масло растительное, куркума", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 301, "category": "Буфет", "name": "Бутылка Добрый Cola · 0,5 л", "price": 105, "portion": 500, "kcal": 210, "protein": 0, "fat": 0, "carbs": 53, "ingredients": "Вода, сахар, краситель, регулятор кислотности, ароматизаторы, кофеин", "tags": [], "available": 1, "source": "Буфет · оценка"}, {"id": 302, "category": "Буфет", "name": "Печенье овсяное", "price": 45, "portion": 60, "kcal": 264, "protein": 4, "fat": 10, "carbs": 40, "ingredients": "Овсяная и пшеничная мука, масло сливочное, сахар, яйцо", "tags": ["Глютен", "Молоко", "Яйца"], "available": 1, "source": "Буфет · оценка"}, {"id": 303, "category": "Буфет", "name": "Батончик с арахисом", "price": 75, "portion": 50, "kcal": 245, "protein": 6, "fat": 13, "carbs": 26, "ingredients": "Арахис, сахар, шоколад, молоко, соевый лецитин", "tags": ["Орехи", "Арахис", "Соя", "Молоко"], "available": 1, "source": "Буфет · оценка"}, {"id": 304, "category": "Буфет", "name": "Круассан с шоколадом", "price": 90, "portion": 80, "kcal": 332, "protein": 6, "fat": 16, "carbs": 41, "ingredients": "Пшеничная мука, сливочное масло, яйцо, шоколад", "tags": ["Молоко", "Глютен", "Яйца"], "available": 1, "source": "Буфет · оценка"}, {"id": 305, "category": "Буфет", "name": "Яблоко", "price": 35, "portion": 150, "kcal": 78, "protein": 0, "fat": 0, "carbs": 19, "ingredients": "Яблоко", "tags": [], "available": 1, "source": "Буфет · оценка"}, {"id": 306, "category": "Буфет", "name": "Вода без газа · 0,5 л", "price": 50, "portion": 500, "kcal": 0, "protein": 0, "fat": 0, "carbs": 0, "ingredients": "Вода", "tags": [], "available": 1, "source": "Буфет · оценка"}, {"id": 401, "category": "Салат", "name": "Салат домашний с ветчиной", "price": 80, "portion": 120, "kcal": 340, "protein": 10, "fat": 28, "carbs": 12, "ingredients": "ветчина, морковь, огурец, огурец соленый, соль, майонез, картофель, зелень, яйцо", "tags": ["Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 402, "category": "Салат", "name": "Салат неженка с курицей", "price": 80, "portion": 120, "kcal": 180, "protein": 13, "fat": 9, "carbs": 12, "ingredients": "филе куриное, салат айсберг, помидоры, перец болгарский, лук зеленый, масло растительное, соевый соус, горчица, сахар, ананас консервированный", "tags": ["Глютен", "Соя", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 403, "category": "Салат", "name": "Рулетики из лаваша с крабовым мясом", "price": 60, "portion": 120, "kcal": 341, "protein": 9, "fat": 22, "carbs": 27, "ingredients": "тортилья пшеничная, салат айсберг, кетчуп, майонез, огурец, помидор, крабовое мясо, зелень", "tags": ["Глютен", "Рыба", "Яйца", "Морепродукты"], "available": 1, "source": "Основное меню"}, {"id": 404, "category": "Салат", "name": "Салат из дайкона с огурцом", "price": 60, "portion": 120, "kcal": 106, "protein": 1, "fat": 10, "carbs": 3, "ingredients": "редис дайкон, огурец, соль, масло растительное, зелень", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 405, "category": "Салат", "name": "Салат из морской капусты с крабовыми палочками", "price": 60, "portion": 120, "kcal": 60, "protein": 3, "fat": 4, "carbs": 3, "ingredients": "капуста морская, крабовые палочки, яйцо, лук красный, майонез, соль", "tags": ["Рыба", "Яйца", "Морепродукты"], "available": 1, "source": "Основное меню"}, {"id": 406, "category": "Салат", "name": "Морковь с фруктами", "price": 60, "portion": 120, "kcal": 45, "protein": 1, "fat": 0, "carbs": 10, "ingredients": "морковь, персик консервированный, ананас консервированный", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 407, "category": "Горячее", "name": "Свинина запечённая в картофельной корочке", "price": 150, "portion": 120, "kcal": 348, "protein": 18, "fat": 25, "carbs": 13, "ingredients": "свинина, болгарский перец, картофель, сыр, чеснок, масло растительное, черный перец, соль, зелень", "tags": ["Молоко", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 408, "category": "Горячее", "name": "Оладьи рыбные", "price": 120, "portion": 100, "kcal": 104, "protein": 11, "fat": 5, "carbs": 4, "ingredients": "филе сайды, яйцо, лук репчатый, соль, черный перец, майонез, крахмал картофельный, масло растительное, горчица", "tags": ["Рыба", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 409, "category": "Горячее", "name": "Крокеты картофельные", "price": 80, "portion": 120, "kcal": 239, "protein": 6, "fat": 11, "carbs": 29, "ingredients": "картофель, яйцо, лук репчатый, мука пшеничная, сухари панировочные, сметана, зира, черный перец, соль", "tags": ["Молоко", "Глютен", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 410, "category": "Гарнир", "name": "Кабачки тушеные с баклажанами", "price": 120, "portion": 150, "kcal": 36, "protein": 1, "fat": 2, "carbs": 4, "ingredients": "баклажаны, лук репчатый, масло растительное, чеснок, томатная паста, помидор, соль, зелень, кабачки", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 411, "category": "Гарнир", "name": "Макароны", "price": 60, "portion": 150, "kcal": 158, "protein": 5, "fat": 2, "carbs": 30, "ingredients": "макароны, соль, масло растительное", "tags": ["Глютен"], "available": 1, "source": "Основное меню"}, {"id": 412, "category": "Салат", "name": "Салат цезарь с курицей", "price": 80, "portion": 120, "kcal": 178, "protein": 12, "fat": 10, "carbs": 10, "ingredients": "куриное филе, салат Айсберг, помидоры, сыр, яйцо, майонез, лимоны, чеснок, гренки, специи, соль", "tags": ["Молоко", "Глютен", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 413, "category": "Салат", "name": "Салат из квашеной капусты", "price": 60, "portion": 120, "kcal": 101, "protein": 1, "fat": 9, "carbs": 4, "ingredients": "капуста квашеная, масло растительное, сахар, зелень", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 414, "category": "Салат", "name": "Салат из моркови по корейски", "price": 60, "portion": 120, "kcal": 60, "protein": 1, "fat": 4, "carbs": 5, "ingredients": "морковь по - корейски", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 415, "category": "Салат", "name": "Салат здоровье со свеклой", "price": 60, "portion": 120, "kcal": 70, "protein": 2, "fat": 4, "carbs": 6, "ingredients": "свекла, капуста белокачанная, морковь, соль, горошек зеленый консервированный, лук репчатый, масло растительное", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 416, "category": "Салат", "name": "Салат маргарита с ветчиной", "price": 80, "portion": 120, "kcal": 287, "protein": 10, "fat": 24, "carbs": 8, "ingredients": "ветчина, майонез, огурцы, яйцо, сыр, перец болгарский, зелень, соль", "tags": ["Молоко", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 417, "category": "Салат", "name": "Салат мимоза рыбный", "price": 80, "portion": 120, "kcal": 187, "protein": 10, "fat": 13, "carbs": 8, "ingredients": "горбуша консервированная, картофель, яйцо, морковь, сыр, лук зелёный, майонез, соль, зелень", "tags": ["Молоко", "Рыба", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 418, "category": "Горячее", "name": "Оладьи из печени со сметаной", "price": 120, "portion": 120, "kcal": 232, "protein": 14, "fat": 14, "carbs": 12, "ingredients": "печень говяжья, хлеб, соль, масло растительное", "tags": ["Молоко", "Глютен", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 419, "category": "Горячее", "name": "Свинина по французски", "price": 150, "portion": 100, "kcal": 295, "protein": 17, "fat": 24, "carbs": 3, "ingredients": "свинина, помидоры, лук репчатый, масло растительное, соль, сыр, майонез, специи", "tags": ["Молоко", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 420, "category": "Горячее", "name": "Ежики мясные с рисом в томатном соусе", "price": 120, "portion": 120, "kcal": 160, "protein": 11, "fat": 9, "carbs": 9, "ingredients": "говядина, свинина, рис, лук репчатый, томатная паста, соль, масло растительное, специи, зелень", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 421, "category": "Горячее", "name": "Лапша соба с курицей и овощами", "price": 180, "portion": 200, "kcal": 160, "protein": 9, "fat": 5, "carbs": 20, "ingredients": "курица, лук репчатый, морковь, фасоль стручковая, перец, специи, соевый соус, чеснок, соль, масло растительное, лапша удон, кунжут, томатная паста", "tags": ["Глютен", "Соя", "Мясо", "Кунжут"], "available": 1, "source": "Основное меню"}, {"id": 422, "category": "Горячее", "name": "Баклажаны с помидором и сыром", "price": 150, "portion": 150, "kcal": 90, "protein": 4, "fat": 6, "carbs": 5, "ingredients": "баклажан, помидоры, сыр, майонез, масло растительное, соль, специи", "tags": ["Молоко", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 423, "category": "Горячее", "name": "Котлета морковная", "price": 80, "portion": 120, "kcal": 125, "protein": 3, "fat": 6, "carbs": 15, "ingredients": "морковь, крупа манная, яйцо, мука, масло растительное, соль", "tags": ["Глютен", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 424, "category": "Напиток", "name": "Напиток из ягодной смеси", "price": 30, "portion": 200, "kcal": 43, "protein": 0, "fat": 0, "carbs": 11, "ingredients": "ягоды, сахар", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 425, "category": "Салат", "name": "Салат английский с курицей", "price": 80, "portion": 120, "kcal": 150, "protein": 10, "fat": 9, "carbs": 7, "ingredients": "филе куриное, картофель, огурцы, шампиньоны, лук зеленый, сельдерей, соль, черный перец, майонез", "tags": ["Яйца", "Мясо", "Сельдерей"], "available": 1, "source": "Основное меню"}, {"id": 426, "category": "Салат", "name": "Салат из моркови с ананасом", "price": 60, "portion": 120, "kcal": 43, "protein": 1, "fat": 0, "carbs": 10, "ingredients": "морковь, ананас консервированный", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 427, "category": "Салат", "name": "Салат из свеклы с маслом", "price": 60, "portion": 120, "kcal": 64, "protein": 1, "fat": 4, "carbs": 6, "ingredients": "свекла, масло растительное, соль", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 428, "category": "Салат", "name": "Салат из капусты с болгарским перцем", "price": 60, "portion": 120, "kcal": 84, "protein": 1, "fat": 7, "carbs": 4, "ingredients": "капуста б/к, перец болгарский, морковь, сахар, масло растительное, соль", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 429, "category": "Суп", "name": "Суп лапша с курицей", "price": 70, "portion": 250, "kcal": 79, "protein": 5, "fat": 3, "carbs": 8, "ingredients": "Куриные окорочка, макароны, лук репчатый, морковь, масло растительное, бульон, зелень, соль, лавровый лист", "tags": ["Глютен", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 430, "category": "Горячее", "name": "Рыба запеченная под соусом тар тар", "price": 170, "portion": 100, "kcal": 222, "protein": 15, "fat": 15, "carbs": 7, "ingredients": "сайда, мука, яйцо, сметана, майонез, соленые огурцы, масло растительное, специи, соль", "tags": ["Молоко", "Глютен", "Рыба", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 431, "category": "Горячее", "name": "Эскалоп из свинины с яйцом", "price": 150, "portion": 100, "kcal": 364, "protein": 19, "fat": 32, "carbs": 0, "ingredients": "свинина, масло растительное, яйцо, соль, черный перец, паприка", "tags": ["Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 432, "category": "Горячее", "name": "Пушистая отбивная из куриного филе", "price": 150, "portion": 100, "kcal": 267, "protein": 20, "fat": 17, "carbs": 8, "ingredients": "филе куриное, мука пшеничная, яйцо, масло растительное, соль, куркума, приправа для курицы, черный перец", "tags": ["Глютен", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 433, "category": "Горячее", "name": "Мясо по грузински", "price": 150, "portion": 100, "kcal": 180, "protein": 14, "fat": 12, "carbs": 4, "ingredients": "свинина, соль, черный перец, перец болгарский, помидоры, баклажан, чеснок, сыр, майонез, перец красный", "tags": ["Молоко", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 434, "category": "Горячее", "name": "Лазанья мясная", "price": 200, "portion": 200, "kcal": 198, "protein": 11, "fat": 10, "carbs": 16, "ingredients": "лазанья, сливки 33%, молоко, мука пшеничная, базилик, сыр, говядина, свинина, курица", "tags": ["Молоко", "Глютен", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 435, "category": "Горячее", "name": "Язык отварной", "price": 130, "portion": 80, "kcal": 231, "protein": 15, "fat": 19, "carbs": 0, "ingredients": "язык говяжий, лавровый лист, черный перец, соль", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 436, "category": "Горячее", "name": "Лодочка из кабачков с овощами", "price": 120, "portion": 150, "kcal": 206, "protein": 6, "fat": 16, "carbs": 10, "ingredients": "лук репчатый, морковь, перец болгарский, помидоры, масло растительное, перец черный, зелень, майонез, сыр, кабачки", "tags": ["Молоко", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 437, "category": "Горячее", "name": "Макароны по флотски", "price": 120, "portion": 200, "kcal": 369, "protein": 17, "fat": 13, "carbs": 46, "ingredients": "макароны, филе куриное, лук репчатый, масло растительное, перец черный, соль, орегано", "tags": ["Глютен", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 438, "category": "Гарнир", "name": "Картофель жареный", "price": 70, "portion": 150, "kcal": 149, "protein": 3, "fat": 7, "carbs": 18, "ingredients": "картофель, масло растительное, соль, перец черный", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 439, "category": "Салат", "name": "Салат из ветчины с сыром", "price": 80, "portion": 120, "kcal": 158, "protein": 7, "fat": 11, "carbs": 8, "ingredients": "ветчина, горошек зеленый консервированный, морковь, огурцы соленые, рис, сыр, яйцо, майонез, соль, зелень, лук репчатый", "tags": ["Молоко", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 440, "category": "Салат", "name": "Рулетики из ветчины фаршированные сыром", "price": 80, "portion": 120, "kcal": 123, "protein": 8, "fat": 9, "carbs": 2, "ingredients": "ветчина, сыр, майонез, чеснок, яйцо, приправа", "tags": ["Молоко", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 441, "category": "Салат", "name": "Салат витаминный с помидором", "price": 60, "portion": 120, "kcal": 68, "protein": 1, "fat": 4, "carbs": 7, "ingredients": "помидор, огурец, лимон, яблоко, морковь, соль, масло растительное", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 442, "category": "Салат", "name": "Салат из фасоли с ветчиной и гренками", "price": 80, "portion": 120, "kcal": 145, "protein": 7, "fat": 8, "carbs": 11, "ingredients": "ветчина, фасоль, чеснок, хлеб, майонез, зелень", "tags": ["Глютен", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 443, "category": "Салат", "name": "Салат из свеклы с майонезом и сыром", "price": 60, "portion": 120, "kcal": 87, "protein": 3, "fat": 5, "carbs": 8, "ingredients": "свекла, сыр, майонез, чеснок, соль", "tags": ["Молоко", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 444, "category": "Салат", "name": "Салат из моркови огонек", "price": 60, "portion": 120, "kcal": 90, "protein": 3, "fat": 6, "carbs": 6, "ingredients": "морковь, чеснок, майонез, сыр, соль", "tags": ["Молоко", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 445, "category": "Суп", "name": "Суп фасолевый овощной", "price": 70, "portion": 250, "kcal": 168, "protein": 8, "fat": 4, "carbs": 25, "ingredients": "картофель, морковь, лук репчатый, фасоль, специи, соль, зелень", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 446, "category": "Горячее", "name": "Оладьи рыбные · 154 ккал", "price": 120, "portion": 100, "kcal": 154, "protein": 13, "fat": 10, "carbs": 3, "ingredients": "сайда, яйцо, лук репчатый, соль, майонез, масло растительное, горчица", "tags": ["Рыба", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 447, "category": "Горячее", "name": "Филе индейки с овощами", "price": 150, "portion": 100, "kcal": 184, "protein": 17, "fat": 11, "carbs": 4, "ingredients": "индейка, майонез, овощная смесь, соль, масло растительное, специи", "tags": ["Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 448, "category": "Горячее", "name": "Карбонат жареный в сыре и сухарях", "price": 150, "portion": 100, "kcal": 226, "protein": 17, "fat": 14, "carbs": 8, "ingredients": "свинина, соль, масло растительное, специи, сыр, лук репчатый", "tags": ["Молоко", "Глютен", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 449, "category": "Горячее", "name": "Люля кебаб из говядины", "price": 150, "portion": 100, "kcal": 284, "protein": 17, "fat": 23, "carbs": 2, "ingredients": "говядина, свинина, лук репчатый, соль, кетчуп, уксус, масло растительное, специи", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 450, "category": "Горячее", "name": "Тефтели мясные", "price": 120, "portion": 125, "kcal": 154, "protein": 10, "fat": 8, "carbs": 10, "ingredients": "говядина, курица, лук репчатый, соль, специи, рис, мука, масло растительное, томатный соус", "tags": ["Глютен", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 451, "category": "Горячее", "name": "Чахохбили из курицы", "price": 150, "portion": 100, "kcal": 168, "protein": 13, "fat": 9, "carbs": 9, "ingredients": "курица, лук репчатый, помидоры, мука, чеснок, специи, соль, зелень", "tags": ["Глютен", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 452, "category": "Горячее", "name": "Оладьи из тыквы", "price": 80, "portion": 150, "kcal": 68, "protein": 2, "fat": 3, "carbs": 8, "ingredients": "тыква, яйцо, морковь, сахар, масло растительное, мука, соль, специи", "tags": ["Глютен", "Яйца"], "available": 1, "source": "Основное меню"}, {"id": 453, "category": "Горячее", "name": "Шашлык из свинины кетчуп лук", "price": 110, "portion": 110, "kcal": 258, "protein": 17, "fat": 21, "carbs": 0, "ingredients": "свинина, соль, масло растительное, специи, кетчуп, лук репчатый", "tags": ["Мясо"], "available": 1, "source": "Основное меню"}, {"id": 454, "category": "Горячее", "name": "Капуста брокколи на пару", "price": 150, "portion": 150, "kcal": 69, "protein": 4, "fat": 4, "carbs": 4, "ingredients": "капуста брокколи, масло растительное, специи, соль, зелень, чеснок", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 455, "category": "Гарнир", "name": "Спагетти с овощами", "price": 150, "portion": 150, "kcal": 162, "protein": 5, "fat": 4, "carbs": 26, "ingredients": "макароны, масло растительное, соль, капуста цветная, капуста брокколи, горошек зеленый", "tags": ["Глютен"], "available": 1, "source": "Основное меню"}, {"id": 456, "category": "Салат", "name": "Салат пражский с ветчиной", "price": 80, "portion": 120, "kcal": 154, "protein": 6, "fat": 10, "carbs": 10, "ingredients": "ветчина, картофель, огурец соленый, огурец свежий, морковь, яйцо, майонез, соль", "tags": ["Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 457, "category": "Салат", "name": "Салат из свежих овощей", "price": 60, "portion": 120, "kcal": 86, "protein": 1, "fat": 8, "carbs": 2, "ingredients": "помидоры, огурец свежий, салат китайский, масло растительное", "tags": [], "available": 1, "source": "Основное меню"}, {"id": 458, "category": "Салат", "name": "Яйцо с зеленым горошком", "price": 60, "portion": 120, "kcal": 98, "protein": 5, "fat": 7, "carbs": 4, "ingredients": "яйцо, зеленый горошек, майонез, зелень", "tags": ["Яйца"], "available": 1, "source": "Основное меню"}, {"id": 459, "category": "Горячее", "name": "Филе индейки по гавайски", "price": 150, "portion": 100, "kcal": 158, "protein": 14, "fat": 8, "carbs": 8, "ingredients": "Филе индейки, мука пшеничная, ананас консервированный, майонез, сыр, зелень, соль, перец черный, фасоль стручковая, горошек консервированный, кукуруза, перец болгарский", "tags": ["Молоко", "Глютен", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 460, "category": "Горячее", "name": "Филе куриное запеченное с сыром и ветчиной", "price": 150, "portion": 150, "kcal": 254, "protein": 22, "fat": 17, "carbs": 3, "ingredients": "Филе куриное, сыр, ветчина, майонез, масло растительное, черный перец, соль, лук репчатый", "tags": ["Молоко", "Яйца", "Мясо"], "available": 1, "source": "Основное меню"}, {"id": 461, "category": "Горячее", "name": "Капуста тушеная с сосисками", "price": 120, "portion": 200, "kcal": 169, "protein": 6, "fat": 11, "carbs": 12, "ingredients": "капуста б/к, морковь, лук репчатый, томатная паста, мука, уксус, сахар, масло растительное, специи, соль, сосиски", "tags": ["Глютен", "Мясо"], "available": 1, "source": "Основное меню"}]}
+// Portable guest adapter. Generated data are embedded by build_demo.py.
+function localNutrition(d){
+  let k=d.daily||2000
+  if(d.mode==='auto'&&d.age>=18){
+    const base=10*d.weight+6.25*d.height-5*d.age+(d.sex==='m'?5:-161)
+    k=evenRound(base*[1.2,1.375,1.55,1.725][d.activity]*(1+d.goal/10))
+  }
+  const v=[k,k*.2/4,k*.3/9,k*.5/4]
+  return {day:v.map(evenRound),lunch:v.map(x=>evenRound(x*snapshot.lunchPercent/100))}
+}
+function evenRound(x){
+  const n=Math.floor(x)
+  return x-n===.5?n+n%2:Math.round(x)
+}
+async function api(action,d={}){
+  if(action==='start')return snapshot
+  if(action==='nutrition')return localNutrition(d)
+  if(action==='version')return {version:snapshot.version}
+  if(!Number.isInteger(d.budget)||d.budget<1||d.budget>10000)throw Error('Бюджет — от 1 до 10 000 ₽')
+  const rows=snapshot.menu.filter(eligible)
+  if(action==='tray'){
+    const items=d.ids.map(id=>rows.find(x=>x.id===id))
+    if(items.some(x=>!x||items.filter(y=>y===x).length>3))throw Error('Блюдо недоступно или выбрано больше трёх порций')
+    const o=quote(items)
+    if(o.total[0]>d.budget)throw Error('Превышен бюджет')
+    return o
+  }
+  if(action!=='plan')throw Error('Для профиля запустите сервер')
+  const cats=data.groups.filter(g=>d.groups.includes(g))
+  const pools=cats.map(c=>rows.filter(x=>x.category===c))
+  if(pools.some(a=>!a.length))throw Error('Не хватает блюд для полного набора. Проверьте меню.')
+  const base=pools.map(pool=>pool.reduce((a,b)=>a.price<=b.price?a:b))
+  const combos=[base]
+  for(const s of data.deals){
+    const fixed=s.ids.map(id=>rows.find(x=>x.id===id))
+    if(fixed.every(x=>x&&cats.includes(x.category))){
+      let variants=[[]]
+      for(const pool of pools){
+        const included=fixed.find(x=>x.category===pool[0].category)
+        variants=variants.flatMap(prior=>(included?[included]:pool).map(it=>[...prior,it]))
+      }
+      combos.push(...variants)
+    }
+  }
+  const minimum=Math.min(...combos.map(c=>quote(c).total[0]))
+  const result={minimum,cheapest:Math.min(...rows.map(x=>x.price)),variants:[]}
+  if(minimum>d.budget)return result
+  const target=norm.lunch, ranked=[], seen=new Set()
+  const sortByFit=(a,b)=>a.score-b.score||a.price-b.price
+  function save(items){
+    const o=quote(items)
+    if(o.total[0]>d.budget)return
+    const ids=[...items].sort((a,b)=>cats.indexOf(a.category)-cats.indexOf(b.category)).map(x=>x.id)
+    if(seen.has(ids.join()))return
+    seen.add(ids.join())
+    const score=target.reduce((s,t,i)=>s+[5,2,1,1][i]*Math.abs(o.total[i+1]-t)/Math.max(1,t),0)
+    ranked.push({ids,price:o.total[0],matched:o.matched,score})
+    if(ranked.length>500){
+      ranked.sort((a,b)=>Number(b.matched)-Number(a.matched)||sortByFit(a,b))
+      ranked.length=20
+    }
+  }
+  combos.forEach(save)
+  const keys=['kcal','protein','fat','carbs']
+  pools.sort((a,b)=>b.length-a.length)
+  const bounds=pools.map((_,j)=>{
+    const rest=pools.slice(j)
+    const sum=(key,fn)=>rest.reduce((v,p)=>v+fn(...p.map(r=>r[key])),0)
+    return {price:sum('price',Math.min),min:keys.map(k=>sum(k,Math.min)),max:keys.map(k=>sum(k,Math.max))}
+  })
+  const chosen=[], values=[0,0,0,0], deadline=performance.now()+1850
+  let visits=0
+  function visit(j,price){
+    if(++visits%4096===0&&performance.now()>deadline)throw Error('Подбор занял больше времени. Уточните состав.')
+    if(j===pools.length){
+      if(target.every((t,i)=>Math.abs(values[i]-t)*10<=t)||visits<3000)save(chosen)
+      return
+    }
+    const b=bounds[j]
+    if(price+b.price>d.budget)return
+    if(visits>3000&&target.some((t,i)=>(values[i]+b.min[i])*10>t*11||(values[i]+b.max[i])*10<t*9))return
+    for(const x of pools[j]){
+      if(price+x.price>d.budget)continue
+      chosen[j]=x
+      for(let i=0;i<4;i++)values[i]+=x[keys[i]]
+      visit(j+1,price+x.price)
+      for(let i=0;i<4;i++)values[i]-=x[keys[i]]
+    }
+  }
+  visit(0,0)
+  result.matched=ranked.some(x=>x.matched)
+  result.variants=ranked.filter(x=>!result.matched||x.matched).sort(sortByFit).slice(0,20).map(x=>x.ids)
+  return result
+}
+function note(text){
+  if(modal.open) { $('error').textContent=text; return }
+  clearTimeout(timer)
+  $('notice').textContent=text
+  timer=setTimeout(()=>$('notice').textContent='',4200)
+}
+window.onunhandledrejection=e=>note(e.reason.message==='Failed to fetch'?'Сервер недоступен. Проверьте запуск Python.':e.reason.message)
+function popup(title,body){
+  modal.innerHTML=`<div class="stack"><div class="split"><h2>${title}</h2><button aria-label="Закрыть" onclick="modal.close()">✕</button></div>${body}<div role="alert" style="color:#a03916" id="error"></div></div>`
+  modal.showModal()
+  modal.scrollTop=0
+}
+async function start(){
+  data=await api('start')
+  prefs=data.profile||prefs
+  norm=await api('nutrition',prefs)
+  $('user').textContent='Гость'
+  go('home')
+}
+function go(page){
+  modal.close()
+  for(const key of ['menu','home']) $(key).className=page===key?'active':''
+  if(page==='home') home()
+  else catalog()
+  scrollTo(0,0)
+}
+function tags(){
+  return data.tags.map((t,i)=>`<button class="chip ${prefs.tags.includes(t)?'selected':''}" aria-pressed="${prefs.tags.includes(t)}" onclick="toggleTag(${i})">${prefs.tags.includes(t)?'✓':'+'} ${t==='Молоко'?'Молоко / лактоза':t}</button>`).join('')
+}
+function toggleTag(i){
+  const tag=data.tags[i]
+  prefs.tags=prefs.tags.includes(tag)?prefs.tags.filter(t=>t!==tag):[...prefs.tags,tag]
+  $('tags').innerHTML=tags()
+  if($('cards')) filterMenu()
+  if($('problem')) $('problem').innerHTML=''
+  if($('composition')) $('composition').innerHTML=composition()
+}
+function metrics(nums){
+  return '<div class="metrics">'+['Ккал','Белки, г','Жиры, г','Углев., г'].map((l,i)=>`<div><small>${l}</small><b>${nums[i]}</b></div>`).join('')+'</div>'
+}
+function home(){
+  app.innerHTML=`<section class="hero"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NTAgMjUwIj4KPGRlZnM+CjxnIGlkPSJsZWFmIiBmaWxsPSIjNDM4NDUwIiBzdHJva2U9IiMyODY3NDYiIHN0cm9rZS13aWR0aD0iMiI+PHBhdGggZD0iTTAgMFEtMjUtMy0xNS0zMFExMy0yMSAwIDAiLz48cGF0aCBkPSJNMCAwTC0xMC0xOSIvPjwvZz4KPGcgaWQ9InRvbSI+PGNpcmNsZSByPSIxNCIgZmlsbD0iI2U3NTQzNiIvPjxjaXJjbGUgcj0iMTAiIGZpbGw9IiNmYzkxNjQiLz48cGF0aCBkPSJNMC0xMFYxME0tMTAgMEgxMCIgc3Ryb2tlPSIjZTc1NDM2IiBzdHJva2Utd2lkdGg9IjQiLz48L2c+CjxnIGlkPSJyaWNlIj48cGF0aCBkPSJNMCAwbDYgMm00IDYgNC00TTIgMTJsLTQgMyIgc3Ryb2tlPSIjZGRjOTk5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz4KPC9kZWZzPgo8Y2lyY2xlIGN4PSIyMzgiIGN5PSIxMjUiIHI9IjExNyIgZmlsbD0iI2M2ZWQ3OSIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtOCAyMjUgMTI1KSI+CjxyZWN0IHg9IjY0IiB5PSIyOSIgd2lkdGg9IjMyMiIgaGVpZ2h0PSIyMTAiIHJ4PSIyOCIgZmlsbD0iIzhlYjc1NCIvPgo8cmVjdCB4PSI2NCIgeT0iMjEiIHdpZHRoPSIzMjIiIGhlaWdodD0iMjEwIiByeD0iMjgiIGZpbGw9IiMyMzU0NDAiLz4KPHJlY3QgeD0iNzQiIHk9IjMxIiB3aWR0aD0iMzAyIiBoZWlnaHQ9IjE5MCIgcng9IjIyIiBmaWxsPSIjMzM3MzU1IiBzdHJva2U9IiM1MzhjNjMiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIxNzEiIGN5PSIxMjkiIHI9Ijg2IiBmaWxsPSIjMWU1MDM5Ii8+CjxjaXJjbGUgY3g9IjE3MSIgY3k9IjEyNCIgcj0iODYiIGZpbGw9IiNmZmZkZjMiLz4KPGNpcmNsZSBjeD0iMTcxIiBjeT0iMTI0IiByPSI3MyIgZmlsbD0iI2VlZWJkOSIvPgo8Y2lyY2xlIGN4PSIxNTEiIGN5PSIxMDEiIHI9IjQxIiBmaWxsPSIjZmZmN2Q5Ii8+Cjx1c2UgaHJlZj0iI3JpY2UiIHg9IjEyNSIgeT0iODkiLz48dXNlIGhyZWY9IiNyaWNlIiB4PSIxNDciIHk9IjczIi8+PHVzZSBocmVmPSIjcmljZSIgeD0iMTUwIiB5PSI5NiIvPjx1c2UgaHJlZj0iI3JpY2UiIHg9IjE2OSIgeT0iODkiLz48dXNlIGhyZWY9IiNyaWNlIiB4PSIxMzIiIHk9IjExMSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTAgMTExKSI+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoNTApIHNjYWxlKDEuNikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTI1KSBzY2FsZSgxLjUpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoMTc4KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMiAwKSByb3RhdGUoLTY1KSIvPjwvZz4KPHVzZSBocmVmPSIjdG9tIiB4PSIxOTAiIHk9IjgwIi8+PHVzZSBocmVmPSIjdG9tIiB4PSIyMjIiIHk9IjExOCIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMjMgMTYzIDE0NSkiPgo8cmVjdCB4PSIxMDkiIHk9IjEyMCIgd2lkdGg9IjExMSIgaGVpZ2h0PSI1NiIgcng9IjI1IiBmaWxsPSIjYjk1ZDI5Ii8+CjxyZWN0IHg9IjEwOSIgeT0iMTE1IiB3aWR0aD0iMTExIiBoZWlnaHQ9IjU2IiByeD0iMjUiIGZpbGw9IiNmZmFjNTkiLz4KPHBhdGggZD0iTTEyMyAxMjdsMTAgMzJtOS0zNiAxMSAzOW05LTM5IDExIDM5bTEwLTM5IDExIDM5bTgtMzQgNyAyNCIgc3Ryb2tlPSIjZDg3ODM2IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2c+Cjx1c2UgaHJlZj0iI2xlYWYiIHg9IjE2NiIgeT0iMTUzIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTY2IDE1Mykgcm90YXRlKDY1KSBzY2FsZSguOCkiLz4KPGNpcmNsZSBjeD0iMzAxIiBjeT0iODgiIHI9IjQ3IiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iMzAxIiBjeT0iODgiIHI9IjM5IiBmaWxsPSIjZjI5MDNlIi8+CjxwYXRoIGQ9Ik0yODQgNjNxLTM1IDQ1IDEyIDQ5dDI0LTM0cS0yMi0xNy0zMCA0dDE3IDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTI5MyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk5IDkzKSBzY2FsZSguNjUpIi8+CjxjaXJjbGUgY3g9IjMwMCIgY3k9IjE3NiIgcj0iMzMiIGZpbGw9IiNmZmVkYzgiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxNzYiIHI9IjI4IiBmaWxsPSIjYmE0NjM2Ii8+PHBhdGggZD0iTTI4MSAxNzJxMS0xMiAxNS0xNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU5MTczIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzU1IDEwM3Y5MW0tNi0xMTB2MTdxNiAxMCAxMiAwVjg0bS02IDB2MTUiIHN0cm9rZT0iI2U3ZWZkNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjQiLz4KPC9nPgo8cGF0aCBmaWxsPSIjMjg1MzNiIiBkPSJNNDAgNDNsNSAxNCAxNCA1LTE0IDUtNSAxNC01LTE0LTE0LTUgMTQtNXptMzY1IDExMyA0IDExIDExIDQtMTEgNC00IDExLTQtMTEtMTEtNCAxMS00eiIvPgo8L3N2Zz4K" alt=""><div><span class="over">Столовая кампуса</span><h1>Соберите свой обед</h1><p>Укажите бюджет и продукты, которые нужно исключить.</p></div></section>
+  <div class="grid"><section class="panel stack">
+  <h2><label for="budget" style="font:inherit">Бюджет на обед</label></h2>
+  <div class="money"><input id="budget" type="number" min="1" max="10000" value="${prefs.budget||''}" oninput="prefs.budget=Number(this.value);$('problem').innerHTML=''"><b>₽</b>
+  <div class="chips">${[250,350,500].map(n=>`<button class="chip" onclick="$('budget').value=prefs.budget=${n};$('problem').innerHTML=''">${n} ₽</button>`).join('')}</div></div>
+  <div><h3>Что исключить?</h3><small>Отметьте аллергены и нежелательные продукты</small></div>
+  <div class="chips" id="tags">${tags()}</div>
+  <div class="stack"><h3>Состав обеда</h3><div id="composition" class="stack">${composition()}</div></div>
+  <div id="problem"></div><button class="primary" onclick="generate()">Собрать обед &nbsp; →</button></section>
+  <section class="panel stack"><div class="split"><h2>Цель на обед</h2><button class="link" onclick="calculator()">Изменить</button></div>
+  <div class="target"><div class="ring"><b>${norm.lunch[0]}</b><small>ккал</small></div><div class="legend">${['Белки','Жиры','Углеводы'].map((l,i)=>`<div class="split"><span><i class="dot" style="background:${['#307652','#ffa573','#b4d96e'][i]}"></i>${l}</span><b>${norm.lunch[i+1]} г</b></div>`).join('')}</div></div>
+  <div><b>${data.lunchPercent}% от ${norm.day[0]} ккал в день</b><p class="muted">${prefs.mode==='auto'?'Расчёт по вашим параметрам':'Суточная цель задана вручную'}</p></div>
+  <button class="soft" onclick="calculator('auto')">Рассчитать мою норму</button>
+  ${data.login?'<button class="link" onclick="save()">Сохранить параметры в профиле</button>':'<small>Гостевой режим. Для сохранения профиля и истории запустите сервер.</small>'}</section></div>`
+}
+function field(key,title,v,min,max){
+  return `<label>${title}<input type="number" name="${key}" required min="${min}" max="${max}" value="${prefs[key]??v}"></label>`
+}
+function selectField(key,label,values,initial){
+  return `<label>${label}<select name="${key}">${Object.entries(values).map(([v,s])=>`<option value="${v}" ${String(prefs[key]??initial)===v?'selected':''}>${s}</option>`).join('')}</select></label>`
+}
+function calculator(mode=prefs.mode){
+  const auto=mode==='auto'
+  popup('Суточная цель',`<div class="row"><button class="${auto?'soft':''}" onclick="calculator('auto')">По параметрам</button><button class="${!auto?'soft':''}" onclick="calculator('manual')">Вручную</button></div>
+  <form class="stack" id="calc">${auto?`<div class="fields">${selectField('sex','Пол',{m:'Мужской',f:'Женский'},'m')}${field('age','Возраст, лет',20,14,100)}${field('height','Рост, см',175,100,250)}${field('weight','Вес, кг',70,30,250)}</div>
+  ${selectField('activity','Активность',['Минимальная','Лёгкая','Средняя','Высокая'],1)}
+  ${selectField('goal','Цель',{'0':'Поддержание веса','-1':'Снижение веса','1':'Набор веса'},0)}`:field('daily','Ккал в день',Math.min(6000,Math.max(1000,norm.day[0])),1000,6000)}
+  <div id="estimate"></div><small>Обед — ${data.lunchPercent}% от суточной цели. Б / Ж / У — 20 / 30 / 50% энергии. До 18 лет используется введённая суточная цель или стандартная цель демо 2000 ккал без поправок на вес.</small>
+  <button class="primary">Применить</button></form>`)
+  const form=$('calc')
+  function read(){
+    const obj={mode}
+    for(const [k,v] of new FormData(form)) obj[k]=k==='sex'?v:Number(v)
+    if(obj.age<18)obj.daily=Math.min(6000,Math.max(1000,prefs.daily||2000))
+    return obj
+  }
+  let revision=0
+  form.oninput=async()=>{
+    const version=++revision
+    if(!form.checkValidity()){ $('estimate').innerHTML='';return }
+    const n=await api('nutrition',read())
+    if(version===revision && form.isConnected) $('estimate').innerHTML=metrics(n.day)+'<p>На обед — <b>'+n.lunch[0]+' ккал</b></p>'
+  }
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    const obj=read()
+    norm=await api('nutrition',obj)
+    Object.assign(prefs,obj)
+    modal.close(); home()
+  }
+  form.oninput()
+}
+function choose(i){
+  if(i<0) prefs.groups=i===-3?data.groups.slice(0,4):i===-1?data.groups.slice(0,6):['Суп','Горячее','Напиток','Салат','Хлеб']
+  else {
+    const c=data.groups[i]
+    prefs.groups=prefs.groups.includes(c)?prefs.groups.filter(x=>x!==c):[...prefs.groups,c]
+  }
+  plans=null
+  $('composition').innerHTML=composition()
+  $('problem').innerHTML=''
+}
+function composition(){
+  const chip=(name,i,on)=>`<button role="checkbox" aria-checked="${on}" class="chip ${on?'selected':''}" onclick="choose(${i})">${on?'✓':'+'} ${name}</button>`
+  return '<div class="chips">'+data.groups.map((c,i)=>chip(c,i,prefs.groups.includes(c))).join('')+'</div><div class="chips">'+
+    chip('Обед из 4 блюд',-3,prefs.groups.length===4&&data.groups.slice(0,4).every(c=>prefs.groups.includes(c)))+chip('Комплексный обед',-1,prefs.groups.length===6&&!prefs.groups.includes('Буфет'))+
+    chip('Комплекс без гарнира',-2,prefs.groups.length===5&&data.groups.filter(c=>!['Буфет','Гарнир'].includes(c)).every(c=>prefs.groups.includes(c)))+'</div>'+
+    '<small>Галочки задают категории для подбора. Для фиксированной цены выберите готовый набор.</small>'+dealPicker()
+}
+function dealPicker(){
+  const fits=s=>s.ids.length===prefs.groups.length&&s.ids.every(id=>prefs.groups.includes(dish(id)?.category))
+  const cards=data.deals.map((s,i)=>({s,i})).sort((a,b)=>Number(fits(b.s))-Number(fits(a.s))).map(({s,i})=>{
+    const rows=s.ids.map(dish)
+    if(!rows.every(d=>d&&eligible(d))||quote(rows).deal!==s.name)return ''
+    return `<div class="line stack"><b>${s.name} · ${s.price} ₽</b>${fits(s)?'<small>✓ Совпадает с выбранными категориями</small>':''}
+      <small>${rows.map(d=>escapeHTML(d.name)).join(' · ')}</small>
+      <button class="soft" onclick="selectSet(${i})">На поднос · ${quote(rows).total[1]} ккал</button></div>`
+  }).join('')
+  return cards?'<details><summary>Готовые комплексы за 180 ₽</summary>'+cards+'</details>':'<small>Нет готовых комплексов с этими ограничениями.</small>'
+}
+async function selectSet(i){
+  const s=data.deals[i]
+  if(!Number.isInteger(prefs.budget)||prefs.budget<1||prefs.budget>10000)return note('Бюджет — от 1 до 10 000 ₽')
+  if(s.price>prefs.budget&&!confirm('Не хватает '+(s.price-prefs.budget)+' ₽. Увеличить бюджет до '+s.price+' ₽?'))return
+  const previous=[prefs.groups,plans]
+  prefs.groups=s.ids.map(id=>dish(id).category)
+  plans={variants:[s.ids]}
+  try{await showTray(s.ids,Math.max(prefs.budget,s.price))}
+  catch(e){[prefs.groups,plans]=previous;note(e.message)}
+}
+function eligible(d){
+  return d.kcal!==null&&!d.tags.some(t=>prefs.tags.includes(t))
+}
+function quote(items){
+  const total=['price','kcal','protein','fat','carbs'].map(k=>items.reduce((sum,d)=>sum+d[k],0))
+  let discount=0, deal=''
+  for(const s of data.deals){
+    const fixed=s.ids.map(id=>items.find(x=>x.id===id))
+    if(fixed.every(d=>d&&d.source.startsWith('Основное меню'))){
+      const diff=fixed.reduce((a,x)=>a+x.price,0)-s.price
+      if(diff>=discount){discount=diff;deal=s.name}
+    }
+  }
+  total[0]-=discount
+  return {total,discount,deal,items,target:norm.lunch,matched:norm.lunch.every((x,i)=>10*Math.abs(total[i+1]-x)<=x)}
+}
+function warn(o){
+  const delta=o.total[1]-o.target[0]
+  const issues=['Ккал','Белки','Жиры','Углеводы'].flatMap((t,i)=>Math.abs(o.total[i+1]-o.target[i])*10>o.target[i]?[t+' '+o.total[i+1]+' / '+o.target[i]]:[])
+  if(!issues.length&&delta>=0)return '<b>КБЖУ в пределах ±10%</b>'
+  if(!issues.length)return `<div class="warn stack" role="alert"><b>До цели не хватает ${-delta} ккал</b>На подносе ${o.total[1]} из ${o.target[0]} ккал. КБЖУ в пределах допуска ±10%.</div>`
+  const title=delta>=0&&issues.length&&!issues.some(t=>t.startsWith('Ккал'))?'БЖУ вне диапазона':delta<0?'Не хватает '+(-delta)+' ккал':delta>0?'Выше цели на '+delta+' ккал':'БЖУ вне диапазона'
+  return `<div class="${!o.matched||delta<0?'warn':'metrics'}" role="alert"><div><h3>${title}</h3>На подносе ${o.total[1]} из ${o.target[0]} ккал.<br>${issues.length?'За пределами ±10% (факт / цель) — '+issues.join(', '):'Все показатели в пределах ±10%.'}</div></div>`
+}
+let busy=false
+async function generate(){
+  if(busy)return
+  const el=$('problem')
+  busy=true
+  el.innerHTML='Подбираем обед…'
+  try{
+    if(!prefs.groups.length)throw Error('Выберите хотя бы одну категорию.')
+    const signature=JSON.stringify(prefs)
+    const p=await api('plan',prefs)
+    if(signature!==JSON.stringify(prefs)){el.innerHTML='Настройки изменились. Повторите подбор.';return}
+    if(!el.isConnected)return
+    if(!p.variants.length){
+      el.innerHTML=`<div class="warn stack" role="alert"><b>Не хватает ${p.minimum-prefs.budget} ₽</b>Выбранный состав от ${p.minimum} ₽. Отдельная позиция от ${p.cheapest} ₽.<button class="soft" onclick="prefs.budget=${p.minimum};home();generate()">Установить ${p.minimum} ₽ и собрать</button></div>`
+      return
+    }
+    plans=p;index=0
+    if(p.matched===false){
+      const o=quote(p.variants[0].map(dish))
+      el.innerHTML='<div class="warn stack" role="alert"><b>Не удалось подобрать обед в пределах ±10% по всем показателям КБЖУ</b>'+warn(o)+'<button class="soft" onclick="showTray(plans.variants[0])">Открыть ручной вариант за '+o.total[0]+' ₽</button><small>Можно изменить бюджет, состав или цель и повторить подбор.</small></div>'
+      return
+    }
+    await showTray(p.variants[0])
+  }catch(e){
+    el.innerHTML=`<div class="warn stack">${escapeHTML(e.message)}<button class="soft" onclick="refreshMenu()">Обновить меню и повторить</button></div>`
+  }finally{busy=false;el.querySelector?.('[role=alert]')?.scrollIntoView({block:'center'})}
+}
+async function refreshMenu(){
+  data=await api('start')
+  go('home')
+  generate()
+}
+function tagSummary(){
+  return prefs.tags.length?'Исключено по тегам меню — '+prefs.tags.join(', '):'Ограничения не указаны'
+}
+function discountLine(o){
+  return o.discount?`<div class="split"><b>${o.deal||'Скидка за комплекс'}</b><b>−${o.discount} ₽</b></div>`:''
+}
+async function showTray(ids,limit=prefs.budget){
+  const response=await api('tray',{...prefs,budget:limit,ids})
+  prefs.budget=limit
+  order=response
+  const [price,...values]=order.total
+  const deals=data.deals.filter(s=>s.ids.every(id=>dish(id)&&eligible(dish(id)))&&s.ids.length===prefs.groups.length&&s.ids.every(id=>prefs.groups.includes(dish(id).category))&&quote(s.ids.map(dish)).deal)
+  app.innerHTML=`<div class="stack"><div class="split"><h1>${order.matched?'Ваш обед':'Ручной выбор'}</h1><button class="soft" onclick="go('home')">К настройкам</button></div>
+  <div id="stale"></div>${warn(order)}
+  <div class="grid"><section class="panel"><div class="split"><h2>На подносе · ${ids.length}</h2><button class="soft" onclick="browse()">+ Добавить</button></div>
+  ${order.items.map((d,i)=>`<div class="split line"><div><small>${d.category} · ${units(d)}</small><h3>${escapeHTML(d.name)} · ${d.price} ₽</h3><small>${macros(d)}</small><details><summary>Состав</summary>${details(d)}</details></div>
+  <div class="actions"><button class="soft" onclick="browse(${i})">Заменить</button><button onclick="edit(-1,${i})" ${ids.length===1?'disabled':''}>Убрать</button></div></div>`).join('')}
+  <button class="link" onclick="browse()">+ Добавить блюдо из меню</button></section>
+  <section class="panel stack">${discountLine(order)}<div class="split"><h2>Итого</h2><h2>${price} ₽</h2></div>
+  <p>Остаток бюджета — ${prefs.budget-price} ₽ из ${prefs.budget} ₽</p>${metrics(values)}
+  <small>${tagSummary()}</small>
+  <button class="primary" id="done" onclick="finish()">К списку для кассы →</button>
+  ${plans.variants.length>1?`<button class="soft" onclick="nextTray()">Другой вариант · ${index+1} / ${plans.variants.length}</button>`:''}
+  ${deals.filter(s=>s.name!==order.deal).map(s=>`<button class="soft" onclick="fixed(${data.deals.indexOf(s)})">${s.name} · 180 ₽</button>`).join('')}
+  <small>Проверьте состав на раздаче. БЖУ рассчитаны ориентировочно.</small></section></div></div>`
+  scrollTo(0,0)
+}
+function nextTray(){
+  if(!plans||plans.variants.length<2)return
+  do {index=(index+1)%plans.variants.length}
+  while(plans.variants[index].join()===order.items.map(d=>d.id).join())
+  showTray(plans.variants[index])
+}
+function fixed(i){
+  const s=data.deals[i]
+  const extra=Math.max(0,s.price-prefs.budget)
+  if(confirm(s.ids.map(id=>dish(id).name).join(', ')+'. Заменить весь поднос за '+s.price+' ₽?'+(extra?' Увеличить бюджет на '+extra+' ₽?':'')))showTray(s.ids,Math.max(prefs.budget,s.price))
+}
+function updated(id,i){
+  const items=order.items.slice()
+  if(id===-1)items.splice(i,1)
+  else if(i===-1)items.push(dish(id))
+  else items[i]=dish(id)
+  return items
+}
+function browse(i=-1){
+  const current=order.items[i]
+  popup(current?'Замена · '+current.category:'Добавить из меню',`<div class="fields"><input id="find" placeholder="Поиск блюда" oninput="optionsFor(${i})"><select id="group" onchange="optionsFor(${i})" ${current?'disabled':''}>${(current?[current.category]:['Все',...data.groups]).map(c=>'<option>'+c+'</option>').join('')}</select></div><small>Бюджет ${prefs.budget} ₽ · На подносе ${order.total[0]} ₽. До трёх порций одного блюда.</small><div id="picks"></div>`)
+  optionsFor(i)
+}
+function optionsFor(i){
+  const g=$('group').value, q=$('find').value.trim().toLowerCase()
+  const choices=data.menu.filter(d=>eligible(d)&&(g==='Все'||d.category===g)&&d.id!==order.items[i]?.id&&d.name.toLowerCase().includes(q)&&order.items.filter(x=>x.id===d.id).length<3)
+  $('picks').innerHTML=choices.map(d=>{
+    const v=quote(updated(d.id,i)), delta=v.total.map((n,j)=>signed(n-order.total[j]))
+    const extra=v.total[0]-prefs.budget
+    return `<div class="line"><b>${escapeHTML(d.name)} · ${d.price} ₽</b><p>${units(d)} · ${macros(d)}</p><details><summary>Состав</summary>${details(d)}</details>
+    <p class="muted">Изменение — ${delta[0]} ₽ · ${delta[1]} ккал · Б ${delta[2]} Ж ${delta[3]} У ${delta[4]}</p>
+    <button class="soft" onclick="edit(${d.id},${i})">${extra>0?'Доплата '+extra+' ₽':i<0?'Добавить':'Выбрать'} · итог ${v.total[0]} ₽</button></div>`
+  }).join('')||'Подходящих вариантов нет. Поднос останется прежним.'
+}
+async function edit(id,i){
+  const items=updated(id,i)
+  if(items.filter(x=>x.id===id).length>3)return note('Не более трёх порций одного блюда')
+  if(items.length>30)return note('Максимум 30 порций на подносе')
+  const v=quote(items),extra=v.total[0]-prefs.budget
+  const lost=order.discount>v.discount?'Скидка за комплекс уменьшится на '+(order.discount-v.discount)+' ₽. ':''
+  if((lost||extra>0)&&!confirm(lost+'Итого '+v.total[0]+' ₽. '+(extra>0?'Превышение на '+extra+' ₽. Увеличить бюджет с '+prefs.budget+' до '+v.total[0]+' ₽?':'Подтвердить изменение?')))return
+  await showTray(items.map(d=>d.id),Math.max(v.total[0],prefs.budget))
+  modal.close()
+}
+async function finish(){
+  if(!order.matched&&!confirm('КБЖУ выходят за пределы ±10%. Оставить этот вариант вручную?'))return
+  const btn=$('done')
+  btn.disabled=true
+  try{
+    const body={...prefs,ids:order.items.map(d=>d.id),acceptDeviation:!order.matched}
+    await api(data.login?(order.matched?'confirm':'manual'):'tray',body)
+    app.innerHTML=`<section class="panel stack ticket"><span class="over">CampusMeal / столовая</span><h1>Список для кассы</h1><div>${order.items.map(d=>`<div class="split line"><b>${escapeHTML(d.name)}<br><small>${units(d)}</small></b><span>${d.price} ₽</span></div>`).join('')}</div>
+    ${discountLine(order)}<div class="split"><h2>К оплате</h2><h2>${order.total[0]} ₽</h2></div>${metrics(order.total.slice(1))}<p>${tagSummary()}</p><small>Оплата на месте. ${data.login?'Список сохранён в истории.':''}</small>
+    <button class="soft" onclick="go('home')">Новый подбор</button></section>`
+    scrollTo(0,0)
+    if(data.login)data.history=(await api('start')).history
+  }finally{btn.disabled=false}
+}
+function details(d){
+  return `<p class="muted">${escapeHTML(d.ingredients)}</p><small>Теги — ${d.tags.join(', ')||'нет отмеченных'}</small>`
+}
+function past(h){
+  return `<details class="line"><summary>${new Date(h.date).toLocaleString('ru-RU')} · <b>${h.total[0]} ₽ · ${h.total[1]} ккал</b></summary>
+  <p>${h.matched?"По норме":"Ручной список · вне допуска КБЖУ"}</p><p>Бюджет ${h.budget} ₽ · Цель ${h.target[0]} ккал</p>${metrics(h.total.slice(1))}${discountLine(h)}
+  ${h.items.map(d=>`<div class="line"><h3>${escapeHTML(d.name)} × ${d.quantity}</h3><p>За порцию — ${units(d)} · ${d.price} ₽ · ${macros(d)}</p>${details(d)}<b>За ${d.quantity} шт. до скидки — ${d.quantity*d.price} ₽</b>${d.quantity>1?metrics([d.kcal,d.protein,d.fat,d.carbs].map(x=>x*d.quantity)):''}</div>`).join('')}</details>`
+}
+function catalog(){
+  query='';category=''
+  app.innerHTML=`<section class="stack"><h1>Меню столовой</h1><p class="muted">При аллергии уточните состав у сотрудника столовой.</p>
+  <input type="search" placeholder="Поиск по названию или составу" oninput="query=this.value.toLowerCase().trim();filterMenu()">
+  <div class="chips" id="categories"></div>
+  <div class="chips"><button id="sourceFilter" class="chip" aria-pressed="false" onclick="this.setAttribute('aria-pressed',String(this.getAttribute('aria-pressed')!=='true'));this.classList.toggle('selected');filterMenu()">Только основное меню</button></div>
+  <b>Исключить из меню и подбора</b><div class="chips" id="tags">${tags()}</div>
+  <div class="split"><span id="count"></span><button class="soft" onclick="go('home')">К подбору →</button></div><div class="cards" id="cards"></div></section>`
+  filterMenu()
+}
+function filterMenu(){
+  const mainOnly=$('sourceFilter')?.getAttribute('aria-pressed')==='true'
+  const rows=data.menu.filter(d=>(!mainOnly||d.source.startsWith('Основное меню'))&&(!category||category===d.category)&&!d.tags.some(t=>prefs.tags.includes(t))&&(d.name+' '+d.ingredients).toLowerCase().includes(query))
+  $('categories').innerHTML=['',...data.groups].map((c,i)=>`<button class="chip ${category===c?'selected':''}" onclick="category=data.groups[${i-1}]||'';filterMenu()">${c||'Все'}</button>`).join('')
+  $('count').textContent='Найдено позиций — '+rows.length
+  $('cards').innerHTML=rows.map(d=>`<article class="panel stack"><div class="split"><span class="pill">${d.category} · ${units(d)}</span><b>${d.price} ₽</b></div><h3>${escapeHTML(d.name)}</h3><span>${macros(d)}</span>${details(d)}</article>`).join('')||'Совпадений нет'
+}
+function account(){
+  popup('Гостевой режим','Подбор работает без интернета. Для регистрации и истории закройте демо и запустите start.bat или server.py.')
+}
+start()
+</script></body></html>

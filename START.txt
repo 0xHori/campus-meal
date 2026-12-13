@@ -1,0 +1,13 @@
+CampusMeal 3.1 · ЭФБО-08-25
+
+Распакуйте архив полностью. Откройте папку CampusMeal.
+
+Windows    start.bat (Python 3.10+)
+Linux      bash start.sh
+Сервер     bash deploy.sh (Docker Compose v2 и PostgreSQL)
+Без Python DEMO.html (гостевой режим)
+
+Локальный адрес http://127.0.0.1:8765
+Учебные профили SQLite — TEST_USERS.txt
+Примеры для защиты — README.md
+Инструкция администратора — DEPLOY.md

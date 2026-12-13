@@ -1,0 +1,48 @@
+services:
+  reference:
+    build: .
+    command:
+    - python
+    - reference.py
+    environment:
+      REF_BIND: 0.0.0.0
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8766/health')
+      interval: 10s
+      timeout: 4s
+      retries: 5
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+    - 127.0.0.1:${PORT:-8765}:8765
+    environment:
+      DB_ENGINE: sqlite
+      APP_ENV: development
+      MEAL_DB: /app/data/campus.sqlite3
+      REF_URL: http://reference:8766/lookup
+      LUNCH_PERCENT: ${LUNCH_PERCENT:-35}
+      WEEKLY_MENU: ${WEEKLY_MENU:-1}
+    volumes:
+    - sqlite_data:/app/data
+    - inbox:/app/inbox
+    depends_on:
+      reference:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8765/api/version',b'{}',{'Content-Type':'application/json'}))
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  sqlite_data: null
+  inbox: null

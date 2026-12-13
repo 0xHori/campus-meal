@@ -1,0 +1,71 @@
+services:
+  reference:
+    build: .
+    command:
+    - python
+    - reference.py
+    environment:
+      REF_BIND: 0.0.0.0
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8766/health')
+      interval: 10s
+      timeout: 4s
+      retries: 5
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+    - 127.0.0.1:${PORT:-8765}:8765
+    environment:
+      DB_ENGINE: postgresql
+      APP_ENV: production
+      REF_URL: http://reference:8766/lookup
+      LUNCH_PERCENT: ${LUNCH_PERCENT:-35}
+      WEEKLY_MENU: ${WEEKLY_MENU:-1}
+      PGHOST: db
+      PGPORT: '5432'
+      PGDATABASE: campus
+      PGUSER: campus_app
+      PGPASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+    volumes:
+    - inbox:/app/inbox
+    depends_on:
+      reference:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8765/api/version',b'{}',{'Content-Type':'application/json'}))
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: campus
+      POSTGRES_USER: campus_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+    volumes:
+    - pg_data:/var/lib/postgresql/data
+    - ./init-db.sh:/docker-entrypoint-initdb.d/10-campus.sh:ro
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -h 127.0.0.1 -U campus_owner -d campus
+      interval: 5s
+      timeout: 4s
+      retries: 15
+volumes:
+  pg_data: null
+  inbox: null
