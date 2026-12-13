@@ -40,7 +40,22 @@
 
 В настройках репозитория GitHub задайте секреты DEPLOY_HOST, DEPLOY_USER и DEPLOY_SSH_KEY с полным текстом приватного ключа. При другом каталоге задайте DEPLOY_PATH, по умолчанию /opt/campus-meal. Имя окружения production можно использовать для обязательного подтверждения деплоя в настройках environments.
 
-Приложение слушает только 127.0.0.1. Для публичного доступа настройте на сервере обратный прокси с HTTPS, например Caddy или nginx, с направлением на порт из PORT.
+## Публичный доступ через Caddy
+
+Приложение слушает только 127.0.0.1. Для публичного доступа поставьте на сервер Caddy из официального репозитория:
+
+    sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https curl
+    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+    sudo apt update
+    sudo apt install -y caddy
+
+Домен campus.medslots.ru должен смотреть A-записью на IP сервера, порты 80 и 443 открыты в брандмауэре. Скопируйте caddy/Caddyfile из репозитория в /etc/caddy/Caddyfile и выполните
+
+    sudo caddy validate --config /etc/caddy/Caddyfile
+    sudo systemctl reload caddy
+
+Сертификат Let's Encrypt Caddy получит сам при первом обращении и продлит автоматически. Конфиг закрывает снаружи /api/admin/ и документацию FastAPI. Ограничение частоты запросов к входу во встроенной сборке Caddy отсутствует, при необходимости используйте плагин caddy-ratelimit. Если меняете PORT в .env, поправьте адрес reverse_proxy в Caddyfile.
 
 ## Docker Compose с SQLite
 

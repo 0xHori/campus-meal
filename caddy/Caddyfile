@@ -1,0 +1,21 @@
+# Обратный прокси CampusMeal с автоматическим HTTPS (Let's Encrypt).
+# Разместите файл на сервере как /etc/caddy/Caddyfile и выполните:
+#   sudo caddy validate --config /etc/caddy/Caddyfile
+#   sudo systemctl reload caddy
+#
+# Домен должен смотреть A-записью на IP сервера, порты 80 и 443 открыты.
+# Если меняете PORT в .env приложения, поменяйте адрес reverse_proxy ниже.
+
+campus.medslots.ru {
+  # Закрыть снаружи административный импорт меню
+  @admin path /api/admin/*
+  respond @admin 403
+
+  # Закрыть документацию FastAPI
+  @docs path /docs /docs/oauth2-redirect /redoc /openapi.json
+  respond @docs 403
+
+  encode gzip
+
+  reverse_proxy 127.0.0.1:8765
+}
