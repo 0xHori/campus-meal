@@ -50,10 +50,20 @@
     sudo apt update
     sudo apt install -y caddy
 
-Домены campus.medslots.ru, medslots.ru и www.medslots.ru должны смотреть A-записями на IP сервера, порты 80 и 443 открыты в брандмауэре. Caddy выпустит один сертификат на все три имени. Скопируйте caddy/Caddyfile из репозитория в /etc/caddy/Caddyfile и выполните
+Домены campus.medslots.ru, medslots.ru и www.medslots.ru должны смотреть A-записями на IP сервера, порты 80 и 443 открыты в брандмауэре. Caddy выпустит один сертификат на все три имени. Соедините конфиг из репозитория симлинком, чтобы обновления применялись автоматически:
 
+    sudo rm -f /etc/caddy/Caddyfile
+    sudo ln -s /opt/campus-meal/caddy/Caddyfile /etc/caddy/Caddyfile
     sudo caddy validate --config /etc/caddy/Caddyfile
     sudo systemctl reload caddy
+
+Чтобы CI мог перезагружать Caddy после каждого деплоя без пароля, разрешите ровно одну команду:
+
+    echo 'archuser ALL=(root) NOPASSWD: /usr/bin/systemctl reload caddy' | sudo tee /etc/sudoers.d/caddy-reload
+    sudo chmod 440 /etc/sudoers.d/caddy-reload
+    sudo visudo -c
+
+Замените archuser на своего пользователя развертывания. Если правила нет, воркфлоу деплоя просто пропускает перезагрузку и пишет caddy reload skipped.
 
 Сертификат Let's Encrypt Caddy получит сам при первом обращении и продлит автоматически. Конфиг закрывает снаружи /api/admin/ и документацию FastAPI. Ограничение частоты запросов к входу во встроенной сборке Caddy отсутствует, при необходимости используйте плагин caddy-ratelimit. Если меняете PORT в .env, поправьте адрес reverse_proxy в Caddyfile.
 

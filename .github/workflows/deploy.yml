@@ -42,7 +42,8 @@ jobs:
           git fetch --prune origin main
           git checkout main
           git reset --hard origin/main
-          bash deploy.sh"
+          bash deploy.sh
+          if sudo -n systemctl reload caddy 2>/dev/null; then echo 'caddy reloaded'; else echo 'caddy reload skipped'; fi"
       - name: Remove the key
         if: always()
         run: rm -f ~/.ssh/id_deploy
