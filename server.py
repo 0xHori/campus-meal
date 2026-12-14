@@ -10,20 +10,27 @@ WEB = ROOT/'web'
 
 
 class Handler(BaseHTTPRequestHandler):
-    def send(self, body, mime, status=200):
+    def send(self, body, mime, status=200, head_only=False):
         self.send_response(status)
         self.send_header('Content-Type', mime+'; charset=utf-8')
         self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Length', str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if not head_only:
+            self.wfile.write(body)
 
-    def do_GET(self):
+    def file_response(self, head_only=False):
         path = self.path.split('?')[0]
-        types = {'/':'text/html','/index.html':'text/html','/app.js':'text/javascript','/style.css':'text/css','/tray.svg':'image/svg+xml','/favicon.svg':'image/svg+xml'}
+        types = {'/':'text/html','/index.html':'text/html','/app.js':'text/javascript','/style.css':'text/css','/tray.svg':'image/svg+xml'}
         if path not in types:
             return self.send_error(404)
-        self.send((WEB/(path[1:] or 'index.html')).read_bytes(),types[path])
+        self.send((WEB/(path[1:] or 'index.html')).read_bytes(),types[path],head_only=head_only)
+
+    def do_GET(self):
+        self.file_response()
+
+    def do_HEAD(self):
+        self.file_response(head_only=True)
 
     def do_POST(self):
         try:
@@ -48,7 +55,8 @@ if __name__=='__main__':
     init()
     admin.start_timer()
     port = int(os.getenv('PORT','8765'))
-    server = ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    host = os.getenv('HOST','127.0.0.1')
+    server = ThreadingHTTPServer((host,port),Handler)
     url = f'http://127.0.0.1:{port}/'
     print('CampusMeal',url,' | Ctrl+C to stop',flush=True)
     if not os.getenv('NO_BROWSER'):
