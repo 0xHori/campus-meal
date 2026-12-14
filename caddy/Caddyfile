@@ -6,7 +6,7 @@
 # Домен должен смотреть A-записью на IP сервера, порты 80 и 443 открыты.
 # Если меняете PORT в .env приложения, поменяйте адрес reverse_proxy ниже.
 
-campus.medslots.ru {
+campus.medslots.ru, medslots.ru, www.medslots.ru {
   # Закрыть снаружи административный импорт меню
   @admin path /api/admin/*
   respond @admin 403

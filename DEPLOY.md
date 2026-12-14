@@ -50,7 +50,7 @@
     sudo apt update
     sudo apt install -y caddy
 
-Домен campus.medslots.ru должен смотреть A-записью на IP сервера, порты 80 и 443 открыты в брандмауэре. Скопируйте caddy/Caddyfile из репозитория в /etc/caddy/Caddyfile и выполните
+Домены campus.medslots.ru, medslots.ru и www.medslots.ru должны смотреть A-записями на IP сервера, порты 80 и 443 открыты в брандмауэре. Caddy выпустит один сертификат на все три имени. Скопируйте caddy/Caddyfile из репозитория в /etc/caddy/Caddyfile и выполните
 
     sudo caddy validate --config /etc/caddy/Caddyfile
     sudo systemctl reload caddy
