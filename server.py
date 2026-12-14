@@ -7,6 +7,19 @@ from storage import ROOT, init
 from api import dispatch
 
 WEB = ROOT/'web'
+LIVE = os.getenv('LIVE_RELOAD') == '1'
+
+
+def web_mtime():
+    newest = 0.0
+    for p in WEB.rglob('*'):
+        if p.is_file():
+            newest = max(newest, p.stat().st_mtime)
+    return newest
+
+
+def reload_snippet(mtime):
+    return ('<script>window.__lm=%r;setInterval(function(){fetch("/__live",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d.mtime>window.__lm)location.reload()}).catch(function(){})},1000)</script>' % mtime).encode()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -24,9 +37,15 @@ class Handler(BaseHTTPRequestHandler):
         types = {'/':'text/html','/index.html':'text/html','/app.js':'text/javascript','/style.css':'text/css','/tray.svg':'image/svg+xml'}
         if path not in types:
             return self.send_error(404)
-        self.send((WEB/(path[1:] or 'index.html')).read_bytes(),types[path],head_only=head_only)
+        body = (WEB/(path[1:] or 'index.html')).read_bytes()
+        if LIVE and types[path] == 'text/html':
+            mtime = web_mtime()
+            body = body.replace(b'</body>', reload_snippet(mtime)+b'</body>')
+        self.send(body,types[path],head_only=head_only)
 
     def do_GET(self):
+        if self.path.split('?')[0] == '/__live':
+            return self.send(json.dumps({'mtime': web_mtime()}).encode(),'application/json')
         self.file_response()
 
     def do_HEAD(self):
