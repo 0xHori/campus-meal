@@ -12,3 +12,4 @@ docker compose exec -T app python check_db.py
 docker compose exec -T app python smoke.py
 docker compose exec -T app python check_reference.py
 docker compose port app 8765
+if sudo -n systemctl reload caddy 2>/dev/null; then echo 'caddy reloaded'; else echo 'caddy reload skipped'; fi

@@ -57,13 +57,13 @@
     sudo caddy validate --config /etc/caddy/Caddyfile
     sudo systemctl reload caddy
 
-Чтобы CI мог перезагружать Caddy после каждого деплоя без пароля, разрешите ровно одну команду:
+Чтобы deploy.sh мог перезагружать Caddy без пароля, разрешите ровно одну команду:
 
     echo 'archuser ALL=(root) NOPASSWD: /usr/bin/systemctl reload caddy' | sudo tee /etc/sudoers.d/caddy-reload
     sudo chmod 440 /etc/sudoers.d/caddy-reload
     sudo visudo -c
 
-Замените archuser на своего пользователя развертывания. Если правила нет, воркфлоу деплоя просто пропускает перезагрузку и пишет caddy reload skipped.
+Замените archuser на своего пользователя развертывания. Если правила нет, deploy.sh просто пропускает перезагрузку и пишет caddy reload skipped. Перезагрузка выполняется после всех проверок приложения.
 
 Сертификат Let's Encrypt Caddy получит сам при первом обращении и продлит автоматически. Конфиг закрывает снаружи /api/admin/ и документацию FastAPI. Ограничение частоты запросов к входу во встроенной сборке Caddy отсутствует, при необходимости используйте плагин caddy-ratelimit. Если меняете PORT в .env, поправьте адрес reverse_proxy в Caddyfile.
 
