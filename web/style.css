@@ -32,9 +32,12 @@ small,.muted,footer{font-size:14px;color:var(--gray)}
 label{display:grid;gap:7px;font-size:14px;font-weight:600}
 input,select{min-width:0;width:100%;border-radius:12px;padding:12px;font-size:16px}
 input:focus,select:focus{outline:2px solid #71a546}
-.money{display:flex;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-top:-10px}
-.money input{font-size:36px;font-weight:700;width:137px;padding:0;border:none;letter-spacing:-1px}
+.money input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.money input[type=number]::-webkit-inner-spin-button,.money input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.money{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-top:-10px}
+.money input{font-size:36px;font-weight:700;width:auto;min-width:2ch;max-width:137px;padding:0;border:none;letter-spacing:-1px;field-sizing:content}
 .money b{font-size:26px;margin-right:auto}
+@supports not (field-sizing:content){.money input{width:137px}}
 .chips{flex-wrap:wrap;gap:8px}
 .chip{font-size:14px;font-weight:500;border-radius:30px;padding:9px 14px;gap:6px}
 .selected,.primary{background:var(--green);color:white;border-color:var(--green)}
@@ -63,7 +66,7 @@ footer.wrap{padding:32px 0 26px;font-size:13px}
 .ticket .line{font-size:21px}
 [hidden]{display:none!important}
 @media(max-width:940px){.hero img{right:-4%;height:100%;top:0}.hero div{width:57%}.grid{grid-template-columns:1fr 1fr}.panel{padding:20px}.money{flex-wrap:wrap;gap:7px}.cards{grid-template-columns:1fr 1fr}.ring{width:99px}.bar{gap:4px}}
-@media(max-width:780px){.grid{grid-template-columns:1fr}.bar{flex-wrap:wrap;padding:12px 0}nav{width:100%;order:3}nav button{flex:1;padding:10px 5px}.hero{padding:22px}.hero img{width:43%;right:0}.hero p{font-size:14px}.logo{font-size:20px}.account span{max-width:90px}main.wrap{padding-top:18px}.row{flex-wrap:wrap}.money input{width:101px;font-size:30px}.split{gap:8px}.target{gap:25px}.ring{width:122px}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.bar{flex-wrap:wrap;padding:12px 0}nav{width:100%;order:3}nav button{flex:1;padding:10px 5px}.hero{padding:22px}.hero img{width:43%;right:0}.hero p{font-size:14px}.logo{font-size:20px}.account span{max-width:90px}main.wrap{padding-top:18px}.row{flex-wrap:wrap}.money input{max-width:101px;font-size:30px}.split{gap:8px}.target{gap:25px}.ring{width:122px}}
 @media(max-width:550px){.cards{grid-template-columns:1fr}.hero img{width:42%;right:-2%;top:-16%}.hero div{width:100%}.hero h1{width:60%;font-size:31px}.hero p{max-width:96%}.chip{padding:8px 11px}.money .chips{width:100%}dialog{padding:18px}.line h3{font-size:16px}.line button{padding:9px}.ticket .line{font-size:18px}.metrics{gap:6px;padding:10px}.metrics b{font-size:17px}small{font-size:13px}}
 @media print{header,button,footer,#notice{display:none!important}.ticket{border:none}}
 .warn{border:1px solid #efb07c;border-left:5px solid #d97432}
