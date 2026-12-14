@@ -20,7 +20,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split('?')[0]
-        types = {'/':'text/html','/index.html':'text/html','/app.js':'text/javascript','/style.css':'text/css','/tray.svg':'image/svg+xml'}
+        types = {'/':'text/html','/index.html':'text/html','/app.js':'text/javascript','/style.css':'text/css','/tray.svg':'image/svg+xml','/favicon.svg':'image/svg+xml'}
         if path not in types:
             return self.send_error(404)
         self.send((WEB/(path[1:] or 'index.html')).read_bytes(),types[path])

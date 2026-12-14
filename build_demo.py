@@ -24,4 +24,7 @@ html = read('index.html').replace('<link rel="stylesheet" href="style.css">','<s
 html = html.replace('<script defer src="app.js"></script>','').replace('</body>','<script>'+js+'</script></body>')
 import base64
 svg = base64.b64encode((web/'tray.svg').read_bytes()).decode()
-(ROOT/'DEMO.html').write_text(html.replace('src="tray.svg"', 'src="data:image/svg+xml;base64,'+svg+'"'),encoding='utf-8')
+fav = base64.b64encode((web/'favicon.svg').read_bytes()).decode()
+html = html.replace('src="tray.svg"', 'src="data:image/svg+xml;base64,'+svg+'"')
+html = html.replace('<link rel="icon" type="image/svg+xml" href="favicon.svg">', '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,'+fav+'">')
+(ROOT/'DEMO.html').write_text(html,encoding='utf-8')
